@@ -88,7 +88,8 @@
   function glyph(char, index) {
     const code = char.codePointAt(0) - 0xac00;
     const hangul = code >= 0 && code <= 11171;
-    const form = latin[char];
+    const decomposed = char.normalize('NFD');
+    const form = latin[char] || latin[decomposed[0]];
     if (!hangul && !form) return null;
     const width = hangul ? 31 : form[0] + 1;
     const node = svg('svg', { viewBox: `-2 -3 ${width + 3} 41`, 'aria-hidden': 'true', focusable: 'false', class: 'pen-glyph' });
@@ -115,6 +116,8 @@
       }
       if (final) component(group, final, 4, 22, 23, 9);
     } else form.slice(1).forEach(d => group.append(svg('path', { d })));
+    const accents = { '\u0301': 'M7 0 L12 -3', '\u0300': 'M7 -3 L12 0', '\u0302': 'M5 0 L9 -3 L13 0', '\u0308': 'M6 -2 L6 -1 M12 -2 L12 -1', '\u0327': 'M9 29 Q14 32 8 35' };
+    for (const mark of decomposed.slice(1)) if (accents[mark]) group.append(svg('path', { d: accents[mark] }));
     return node;
   }
   function build(node) {

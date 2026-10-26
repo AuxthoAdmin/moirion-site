@@ -60,6 +60,61 @@
   korean.motionOn = '글쓰기 효과: 켜짐';
   korean.motionOff = '글쓰기 효과: 꺼짐';
 
+  const french = {
+  "lastPage": "Une dernière page",
+  "turnPage": "Tourner la page",
+  "creditsLabel": "Au creux des dernières pages",
+  "creditsTitle": "Quelques mots encore.",
+  "backToRelease": "Mac et iPhone",
+  "backToStart": "Revenir au commencement",
+  "letterGreeting": "À vous qui passez ici,",
+  "letterOpening": "Il est des jours qui font une histoire. D’autres tiennent en une phrase. Ici, chacun trouve sa place.",
+  "letterWrite": "Posez quelques mots. Une pensée, un instant, un peu de votre journée.",
+  "letterReturn": "Revenez au fil des dates. Retrouvez les mots que vous aviez laissés là.",
+  "letterAsk": "Ouvrez une page, puis une conversation avec l’IA. Vos propres mots restent à portée de regard.",
+  "letterClose": "Par défaut, votre journal demeure sur votre appareil. Vos mots. Votre espace.",
+  "skip": "Aller au journal",
+  "backToLetter": "Revenir à la lettre",
+  "welcomeFirst": "Et votre journée,",
+  "welcomeSecond": "comment était-elle ?",
+  "openGallery": "Entrer dans l’application",
+  "insideLabel": "Dans Moirion",
+  "insideTitle": "Un endroit où se poser.",
+  "insideIntro": "Écrire, retrouver un jour passé, converser avec les pages que vous choisissez.",
+  "captureLabel": "Moirion sur Mac · capture réelle",
+  "moreScreens": "Voir aussi les archives et les conversations",
+  "archiveScreen": "Retrouver les mots que vous avez écrits.",
+  "askScreen": "Converser avec les pages de votre choix.",
+  "downloadLabel": "Sur Mac et iPhone",
+  "downloadTitle": "La prochaine page vous attend.",
+  "releaseIntro": "Nous préparons la sortie de Moirion sur l’App Store. Voici où en est chaque édition.",
+  "inPreparation": "Sortie en préparation",
+  "macRelease": "Votre journal, et des conversations avec un modèle local compatible installé sur votre Mac.",
+  "iphoneRelease": "Votre journal, et l’IA embarquée d’Apple sur les iPhone compatibles.",
+  "releaseContact": "Se renseigner sur la sortie",
+  "contact": "Écrivez-nous :",
+  "setupTitle": "Appareils et préparation de l’IA",
+  "macSetup": "Mac : Apple silicon, macOS 14 ou ultérieur. L’écriture, les archives et la recherche fonctionnent sans IA. Pour converser, installez Ollama et un modèle de langage local compatible. La mémoire et l’espace disque nécessaires dépendent du modèle.",
+  "iphoneSetup": "iPhone : iOS 17 ou ultérieur pour le journal. L’IA embarquée d’Apple nécessite iOS 26 ou ultérieur, un appareil compatible avec Apple Intelligence, son activation et un modèle prêt sur l’appareil.",
+  "finalCompatibility": "Ces indications correspondent à la version actuelle. La compatibilité et la disponibilité définitives seront précisées sur l’App Store.",
+  "languageTitle": "Langues",
+  "languages": "L’interface de l’application est disponible en anglais, coréen et français. L’anglais est la langue prioritaire des conversations avec l’IA ; le coréen et le français sont en phase alpha. Leur qualité dépend aussi du modèle choisi.",
+  "connectionsTitle": "Vos autres ordinateurs · aperçu en développement",
+  "connections": "L’utilisation de l’IA d’un Mac ou d’un PC Windows associé fait partie d’un aperçu en développement, distinct de la première version App Store. Dans l’aperçu Metdol sur Mac, chaque question envoyée au PC associé demande votre accord ; vous choisissez si la conversation récente l’accompagne.",
+  "developmentLink": "Consulter les essais de connexion réalisés ↗",
+  "accountTitle": "Faut-il un compte ou un modèle d’IA ?",
+  "accountAnswer": "Vous pouvez commencer sans compte. Écrire, parcourir les archives et ouvrir vos notes ne nécessitent aucun modèle d’IA. Un modèle compatible sera nécessaire si vous souhaitez converser avec votre journal.",
+  "footerNote": "Un peu de place pour vos jours.",
+  "privacy": "Confidentialité",
+  "terms": "Conditions d’utilisation",
+  "support": "Contact",
+  "membership": "Auxtho, la société qui crée Moirion, est membre du programme NVIDIA Inception.",
+  "motionOn": "Écriture animée : activée",
+  "motionOff": "Écriture animée : désactivée"
+};
+  const dictionaries = { en: english, ko: korean, fr: french };
+  const resolveLocale = value => Object.hasOwn(dictionaries, value) ? value : "en";
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const forcedColors = window.matchMedia('(forced-colors: active)');
   const supportsInk = Boolean(window.NotebookPen && window.NotebookSheet);
@@ -97,6 +152,7 @@
   let creditsStart = 1;
   let creditsHeight = 1;
   let viewportHeight = window.innerHeight;
+  let layoutWidth = window.innerWidth;
   let locale = 'en';
   let curl = null;
   const main = document.querySelector('main');
@@ -113,8 +169,8 @@
   function updateMotionLabel() {
     if (!motionButton) return;
     const active = motionAllowed() && stationary;
-    motionButton.textContent = locale === 'ko'
-      ? korean[active ? 'motionOn' : 'motionOff']
+    motionButton.textContent = locale !== 'en'
+      ? dictionaries[locale][active ? 'motionOn' : 'motionOff']
       : `Writing motion: ${active ? 'on' : 'off'}`;
     motionButton.setAttribute('aria-pressed', String(active));
   }
@@ -403,11 +459,11 @@
     // Completion belongs to this rendering of the letter, not to its DOM node.
     // Reusing a node after translation must not reveal the entire new language.
     runs.forEach(run => completed.delete(run.node));
-    locale = next === 'ko' ? 'ko' : 'en';
-    const dictionary = locale === 'ko' ? korean : english;
+    locale = resolveLocale(next);
+    const dictionary = dictionaries[locale];
     copyNodes.forEach(node => { node.textContent = dictionary[node.dataset.copy] || english[node.dataset.copy]; });
     document.documentElement.lang = locale;
-    document.title = locale === 'ko' ? 'Moirion — 나의 하루를 위한 작은 공간' : 'Moirion — A little space for your day';
+    document.title = locale === 'fr' ? 'Moirion — Un peu de place pour vos jours' : locale === 'ko' ? 'Moirion — 나의 하루를 위한 작은 공간' : 'Moirion — A little space for your day';
     document.querySelectorAll('[data-language]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.language === locale));
     });
@@ -419,17 +475,18 @@
       ['.site-footer nav', 'Support and company', '문의 및 회사 안내'],
       ['section.closing-chapter[aria-label]', 'More about Moirion', 'Moirion 자세히 보기'],
     ];
-    labels.forEach(([selector, en, ko]) => document.querySelector(selector)?.setAttribute('aria-label', locale === 'ko' ? ko : en));
-    document.querySelectorAll('.page-navigation').forEach(nav => nav.setAttribute('aria-label', locale === 'ko' ? '공책 페이지' : 'Notebook pages'));
+    const frenchLabels = ['Accueil Moirion', 'Langue du site', 'Le récit du journal', 'Exemple de conversation à propos d’une note', 'Contact et société', 'En savoir plus sur Moirion'];
+    labels.forEach(([selector, en, ko], index) => document.querySelector(selector)?.setAttribute('aria-label', locale === 'fr' ? frenchLabels[index] : locale === 'ko' ? ko : en));
+    document.querySelectorAll('.page-navigation').forEach(nav => nav.setAttribute('aria-label', locale === 'fr' ? 'Pages du carnet' : locale === 'ko' ? '공책 페이지' : 'Notebook pages'));
     document.querySelectorAll('.app-capture img, .screen-pair img').forEach((img, index) => {
-      const names = locale === 'ko'
+      const names = locale === 'fr' ? ['Écran réel d’écriture de Moirion sur Mac', 'Archives réelles de Moirion sur Mac', 'Conversation réelle dans Moirion sur Mac'] : locale === 'ko'
         ? ['Mac의 실제 Moirion 글쓰기 화면', 'Mac의 실제 Moirion 보관함', 'Mac의 실제 Moirion 대화 화면']
         : ['Actual Moirion writing screen on Mac', 'Actual Moirion archive on Mac', 'Actual Moirion conversation on Mac'];
       img.alt = names[index];
     });
     if (updateUrl) {
       const url = new URL(window.location.href);
-      if (locale === 'ko') url.searchParams.set('lang', 'ko');
+      if (locale !== 'en') url.searchParams.set('lang', locale);
       else url.searchParams.delete('lang');
       window.history.replaceState(null, '', url);
     }
@@ -499,7 +556,7 @@
 
   function syncLocation() {
     if (!started) return;
-    const next = new URLSearchParams(window.location.search).get('lang') === 'ko' ? 'ko' : 'en';
+    const next = resolveLocale(new URLSearchParams(window.location.search).get('lang'));
     if (next !== locale) setLanguage(next, false, false);
     revealTarget(hashTarget());
   }
@@ -526,7 +583,15 @@
   window.addEventListener('scroll', () => queuePaint(), { passive: true });
   window.addEventListener('wheel', cancelNavigation, { passive: true });
   window.addEventListener('touchstart', cancelNavigation, { passive: true });
-  window.addEventListener('resize', () => { cancelNavigation(); queuePaint(true); }, { passive: true });
+  window.addEventListener('resize', () => {
+    // Mobile browser chrome expands on upward scroll. Keep the book timeline
+    // stable rather than switching to the fully readable fallback mid-story.
+    const chromeOnly = window.matchMedia('(pointer: coarse)').matches
+      && window.innerWidth === layoutWidth && Math.abs(window.innerHeight - viewportHeight) < 160;
+    if (chromeOnly) { queuePaint(); return; }
+    layoutWidth = window.innerWidth;
+    cancelNavigation(); queuePaint(true);
+  }, { passive: true });
   window.addEventListener('hashchange', syncLocation);
   window.addEventListener('popstate', syncLocation);
   window.addEventListener('pageshow', event => {

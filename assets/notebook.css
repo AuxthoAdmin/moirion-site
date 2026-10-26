@@ -268,3 +268,27 @@ html:lang(ko) { --body-font: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Goth
   .pen-original { position: static; color: inherit; pointer-events: auto; }
   .pen-content { display: none; }
 }
+
+/* French keeps its own cadence without oversized cover lines. */
+:lang(fr) .welcome h1, :lang(fr) .cover-title { font-size: clamp(2.6rem, 6vw, 5.5rem); line-height: 1.08; }
+:lang(fr) .letter-greeting { font-size: 1.8rem; }
+:lang(fr) .letter-body { font-size: 1.1rem; line-height: 1.5; }
+@media (max-width: 760px) and (max-height: 760px) {
+  .release-page-content { padding-top: 1.2rem; padding-bottom: .6rem; }
+  .release-page h2 { font-size: 1.8rem; }
+  .release-page .chapter-intro { font-size: .875rem; line-height: 1.45; margin-top: .75rem; }
+  .release-list { margin: .75rem 0; }
+  .release-list>div { padding: .5rem 0; }
+  .release-list dd { font-size: .8125rem; line-height: 1.45; }
+  .release-list dd p { margin-top: .3rem; }
+  .release-page .contact-line { margin-top: .5rem; }
+  .is-stationary .letter-scene { padding-top: 1.5rem; }
+  .letter-greeting { margin-bottom: .75rem; }
+  .letter-body { font-size: 1rem; line-height: 1.45; }
+  :lang(fr) .letter-body { font-size: 1rem; line-height: 1.45; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .is-stationary .letter-body { font-size: .9375rem; line-height: 1.4; }
+  .is-stationary .letter-greeting { font-size: 1.6rem; }
+  .is-stationary .letter-body p+p { margin-top: .6rem; }
+}
