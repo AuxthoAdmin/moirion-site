@@ -299,6 +299,7 @@
     // The final sheet leaves the pinned timeline as one intact page. Never
     // slide its rows underneath a fixed title or through an inner clipping box.
     story.classList.toggle('is-at-credits', distance >= creditsStart - 1);
+    story.classList.toggle('is-revealing-credits', creditsTurn > 0);
     const now = performance.now();
     const desiredInk = progress * letterLength;
     const elapsed = Math.min(.05, (now - (inkTime || now)) / 1000);

@@ -303,3 +303,15 @@ html:lang(ko) { --body-font: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Goth
   .has-letter-stage .letter-body:has(.pen-ready) { font-size: .9375rem; }
   .has-letter-stage .letter-scene { padding-top: 1.5rem; }
 }
+
+/* Curl rendering needs overflow outside the book, but the long final page
+   must never escape with it. Clip that page independently without changing
+   its measured height, then release the clip at the end of the timeline. */
+.is-stationary:not(.is-at-credits) .credits-page {
+  clip-path: inset(0 0 max(0px, calc(100% - var(--stage-height))) 0);
+}
+.is-stationary:not(.is-at-credits):not(.is-revealing-credits) .credits-page {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
