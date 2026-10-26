@@ -365,7 +365,16 @@
     const wasInside = before.top < 16 && before.bottom > 16;
     const staticAnchor = !wasStationary ? [creditsPage, releasePage, paper, welcome].map(page => ({ page, rect: page.getBoundingClientRect() }))
       .find(item => item.rect.top <= window.innerHeight * .5 && item.rect.bottom > 0) : null;
-    viewportHeight = window.innerHeight;
+    // svh is independent of Safari's expanding/collapsing address bar.
+    // Measure only during layout, never during the scroll animation.
+    const mobileViewport = window.matchMedia('(pointer: coarse)').matches;
+    if (mobileViewport && CSS.supports('height', '100svh')) {
+      const measure = document.createElement('div');
+      measure.style.cssText = 'position:fixed;height:100svh;width:0;visibility:hidden;pointer-events:none';
+      document.body.append(measure);
+      viewportHeight = measure.getBoundingClientRect().height;
+      measure.remove();
+    } else viewportHeight = window.innerHeight;
     const stageHeight = Math.max(0, viewportHeight - 32);
     introTravel = Math.max(1, viewportHeight * 1.65);
     blankHold = Math.max(1, viewportHeight * 0.35);
@@ -587,7 +596,7 @@
     // Mobile browser chrome expands on upward scroll. Keep the book timeline
     // stable rather than switching to the fully readable fallback mid-story.
     const chromeOnly = window.matchMedia('(pointer: coarse)').matches
-      && window.innerWidth === layoutWidth && Math.abs(window.innerHeight - viewportHeight) < 160;
+      && window.innerWidth === layoutWidth;
     if (chromeOnly) { queuePaint(); return; }
     layoutWidth = window.innerWidth;
     cancelNavigation(); queuePaint(true);
