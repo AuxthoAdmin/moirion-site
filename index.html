@@ -1,354 +1,141 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moirion — A journal you can talk with</title>
-  <meta name="description" content="A private journal with local AI inside. Write a little, return to a day, and talk with what you kept.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moirion — A little space for your day</title>
+  <meta name="description" content="Write a little. Return to a day. Ask about what you kept. Moirion is a personal journal with local AI for Mac and iPhone.">
   <meta name="robots" content="index,follow">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0d1012">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eeeee7">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="moirion-site-release" content="2026-10-25-release-clarity">
+  <meta name="moirion-site-release" content="2026-10-27-notebook-preview">
+  <link rel="canonical" href="https://moirion.com/">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
   <link rel="shortcut icon" href="./favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="manifest" href="./site.webmanifest">
-  <link rel="canonical" href="https://moirion.com/">
-
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Moirion — A journal you can talk with">
-  <meta property="og:description" content="Write a little. Talk when you want. Keep the original close.">
+  <meta property="og:title" content="Moirion — A little space for your day">
+  <meta property="og:description" content="Write a little. Return to a day. Ask about what you kept.">
   <meta property="og:url" content="https://moirion.com/">
   <meta property="og:site_name" content="Moirion">
-  <meta property="og:image" content="https://moirion.com/assets/proof-archive.png">
-  <meta property="og:image:alt" content="Moirion journal archive on macOS">
-
+  <meta property="og:image" content="https://moirion.com/assets/og-image.png">
+  <meta property="og:image:alt" content="Moirion logo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Moirion — A journal you can talk with">
-  <meta name="twitter:description" content="Write a little. Talk when you want. Keep the original close.">
-  <meta name="twitter:image" content="https://moirion.com/assets/proof-archive.png">
-
+  <meta name="twitter:title" content="Moirion — A little space for your day">
+  <meta name="twitter:description" content="Write a little. Return to a day. Ask about what you kept.">
+  <meta name="twitter:image" content="https://moirion.com/assets/og-image.png">
   <link rel="preload" href="./assets/fonts/newsreader-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./assets/tailwind.css">
-  <link rel="stylesheet" href="./assets/moirion.css?v=20261025-clarity">
+  <link rel="stylesheet" href="./assets/notebook.css?v=20261027-pen-sheet-3">
+  <script src="./assets/notebook-pen.js?v=20261027-pen-sheet-3" defer></script>
+  <script src="./assets/notebook-sheet.js?v=20261027-pen-sheet-3" defer></script>
+  <script src="./assets/notebook.js?v=20261027-pen-sheet-3" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#journal" data-copy="skip">Skip to the journal</a>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="site-brand" href="./index.html" aria-label="Moirion home">
-        <img class="brand-logo" src="./assets/logo-mark-light.png" alt="" aria-hidden="true">
-        <span class="brand-copy">
-          <span class="brand-mark">Moirion</span>
-          <span class="brand-meta">by Auxtho</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#journal">Journal</a>
-        <a href="#conversation">Talk with an entry</a>
-        <a href="#local">Local</a>
-        <a href="#status">Explore</a>
-        <a href="#download">Release &amp; setup</a>
+  <section class="language-gate" aria-labelledby="language-title" hidden>
+    <div class="language-gate-content">
+      <h1 id="language-title"><span lang="en">Choose your language</span><span lang="ko">언어를 선택해 주세요</span></h1>
+      <div class="language-choices">
+        <button type="button" data-start-language="en" lang="en">English <span aria-hidden="true">→</span></button>
+        <button type="button" data-start-language="ko" lang="ko">한국어 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+  <main id="top">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <h1 id="welcome-title"><span data-copy="welcomeFirst">How was</span> <span class="welcome-second" data-copy="welcomeSecond">your day?</span></h1>
+    </section>
+    <div class="story-scroll">
+    <div class="book-stage">
+      <section class="notebook cover-page" id="cover" aria-labelledby="cover-title">
+        <h2 class="cover-title" id="cover-title"><span data-copy="welcomeFirst">How was</span> <span class="welcome-second" data-copy="welcomeSecond">your day?</span></h2>
+      </section>
+    <div class="notebook letter-page">
+      <div class="scene-deck">
+        <section class="chapter story-scene letter-scene" id="letter" aria-labelledby="letter-greeting">
+          <h2 class="letter-greeting" id="letter-greeting" data-ink data-copy="letterGreeting">Dear you,</h2>
+          <div class="letter-body">
+            <p data-ink data-copy="letterOpening">Some days are a story. Some are just a sentence. Both belong here.</p>
+            <p id="journal" data-ink data-copy="letterWrite">Write a little. A thought, a small moment, a day in your own words.</p>
+            <p id="revisit" data-ink data-copy="letterReturn">Return when you want. Find a date and read what you left for yourself.</p>
+            <p id="conversation" data-ink data-copy="letterAsk">Ask about an entry. Explore it with AI, with your original close by.</p>
+            <p id="local" data-ink data-copy="letterClose">Your journal stays on your device by default. Your words. Your space.</p>
+          </div>
+        </section>
+      </div>
+      <nav class="page-navigation letter-navigation" aria-label="Notebook pages">
+        <span class="page-count" aria-hidden="true">02 — 04</span>
+        <a href="#download"><span data-copy="turnPage">Turn the page</span> <span aria-hidden="true">→</span></a>
       </nav>
-
-      <div class="nav-actions">
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">
-          <span class="menu-line" aria-hidden="true"></span>
-          <span class="menu-line" aria-hidden="true"></span>
-          <span class="menu-line" aria-hidden="true"></span>
-        </button>
-      </div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero">
-      <div class="container">
-        <div class="hero-copy-wrap">
-          <p class="eyebrow">Private journal · Local AI</p>
-          <h1><span class="hero-title-line">Write a little.</span> <span class="hero-title-line"><span class="hero-title-phrase">Talk when</span> <span class="hero-title-phrase">you want.</span></span></h1>
-          <p class="hero-lead">Keep the day in your own words. When you want another perspective, talk with the entry you chose.</p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="#download">Release updates</a>
-            <a class="btn-secondary" href="#journal">See the journal</a>
-          </div>
-          <p class="hero-note">Write and browse without an account. Your original entry stays close.</p>
+      <section class="notebook release-page" id="download" aria-labelledby="download-title">
+        <div class="release-page-content">
+        <p class="eyebrow" data-copy="downloadLabel">For Mac &amp; iPhone</p>
+        <h2 id="download-title" data-copy="downloadTitle">Your next page starts here.</h2>
+        <p class="chapter-intro" data-copy="releaseIntro">We’re preparing Moirion for the App Store. Here’s where each edition stands.</p>
+        <dl class="release-list"><div><dt>Mac</dt><dd><span class="release-stage" data-copy="inPreparation">Release in preparation</span><p data-copy="macRelease">Your journal, with a compatible local model on your Mac.</p></dd></div><div><dt>iPhone</dt><dd><span class="release-stage" data-copy="inPreparation">Release in preparation</span><p data-copy="iphoneRelease">Your journal, with Apple’s on-device AI on compatible iPhones.</p></dd></div></dl>
+        <a class="primary-link" href="mailto:moirion@auxtho.com?subject=Moirion%20release"><span data-copy="releaseContact">Ask about the release</span><span aria-hidden="true">↗</span></a>
+        <p class="contact-note"><span data-copy="contact">Get in touch:</span> <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a></p>
         </div>
-
-        <figure class="hero-frame" aria-label="Moirion product preview">
-          <img src="./assets/proof-archive.png" alt="Moirion journal archive and original entry">
-          <figcaption>
-            <span><strong>Your journal, ready to return to.</strong> Browse a day, read the original, and continue from there.</span>
-            <span>Moirion on Mac</span>
-          </figcaption>
-        </figure>
+        <nav class="page-navigation" aria-label="Notebook pages">
+          <a href="#letter"><span aria-hidden="true">←</span> <span data-copy="backToLetter">Back to the letter</span></a>
+          <a href="#credits"><span data-copy="lastPage">One last page</span> <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+      <section class="notebook credits-page" id="credits" aria-labelledby="credits-title">
+        <div class="credits-title-block">
+          <p class="eyebrow" data-copy="creditsLabel">At the back of the notebook</p>
+          <h2 id="credits-title" data-copy="creditsTitle">A few last notes.</h2>
+        </div>
+        <div class="credits-viewport">
+          <div class="credits-content">
+            <section class="closing-chapter" aria-label="More about Moirion">
+        <details class="screen-gallery"><summary><span data-copy="openGallery">Look inside the app</span><span class="details-plus" aria-hidden="true">+</span></summary>
+      <section class="chapter inside-chapter" aria-labelledby="inside-title">
+        <p class="eyebrow" data-copy="insideLabel">Inside Moirion</p>
+        <h2 id="inside-title" data-copy="insideTitle">Make yourself at home.</h2>
+        <p class="chapter-intro" data-copy="insideIntro">A place to write, find an earlier day, and talk with an entry you choose.</p>
+        <figure class="app-capture"><img src="./assets/proof-write.png" width="1440" height="1200" loading="lazy" decoding="async" alt="Actual Moirion writing screen on Mac"><figcaption data-copy="captureLabel">Moirion on Mac · actual app screen</figcaption></figure>
+        <details class="more-screens"><summary><span data-copy="moreScreens">See the archive and conversation</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="screen-pair"><figure><img src="./assets/proof-archive.png" width="1440" height="1489" loading="lazy" decoding="async" alt="Actual Moirion archive on Mac"><figcaption data-copy="archiveScreen">Return to your original entry.</figcaption></figure><figure><img src="./assets/proof-ask.png" width="1440" height="1200" loading="lazy" decoding="async" alt="Actual Moirion conversation on Mac"><figcaption data-copy="askScreen">Talk with an entry you choose.</figcaption></figure></div></details>
+      </section>
+        </details>
+        <div class="practical-notes">
+          <details id="compatibility"><summary><span data-copy="setupTitle">Devices &amp; AI setup</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="details-body"><p data-copy="macSetup">Mac: Apple silicon and macOS 14 or later. Write, browse, and search without AI. For conversation, install Ollama and a compatible local text model. Memory and storage needs depend on the model.</p><p data-copy="iphoneSetup">iPhone: iOS 17 or later for the journal. Apple on-device AI requires iOS 26 or later, an Apple Intelligence-compatible iPhone, Apple Intelligence enabled, and the on-device model ready.</p><p data-copy="finalCompatibility">These are the current build requirements. Final App Store listings will confirm compatibility and availability.</p></div></details>
+          <details><summary><span data-copy="languageTitle">Languages</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="details-body"><p data-copy="languages">The app interface supports English, Korean, and French. English is the primary AI language; Korean and French AI conversations are Alpha. Conversation quality also depends on the model you choose.</p></div></details>
+          <details id="status"><summary><span data-copy="connectionsTitle">Your other computers · development preview</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="details-body"><p data-copy="connections">Paired Mac and Windows AI connections are development previews, separate from the first App Store releases. In the Mac Metdol preview, you confirm each question sent to your paired PC and choose whether to include recent conversation.</p><a class="text-link" href="https://auxtho.com/products/moirion/#verification" data-copy="developmentLink">Explore the recorded connections ↗</a></div></details>
+          <details id="faq"><summary><span data-copy="accountTitle">Do I need an account or an AI model?</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="details-body"><p data-copy="accountAnswer">No account is needed. You can write, browse, and open your entries without an AI model. Set up a supported model when you want to talk with your journal.</p></div></details>
+        </div>
+            </section>
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-main"><div class="brand-signature"><a class="wordmark" href="#top" aria-label="Moirion home"><img src="./assets/logo-mark-dark.svg" alt="" width="32" height="32"><span>Moirion</span></a><p data-copy="footerNote">A little space for your day.</p></div><nav aria-label="Support and company"><a href="./privacy.html" data-copy="privacy">Privacy</a><a href="./terms.html" data-copy="terms">Terms</a><a href="mailto:moirion@auxtho.com" data-copy="support">Support</a><a href="https://auxtho.com">Auxtho ↗</a></nav></div>
+      <div class="language-switch" role="group" aria-label="Website language" hidden>
+        <button type="button" lang="en" data-language="en" aria-pressed="true" aria-label="Read in English">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="ko" data-language="ko" aria-pressed="false" aria-label="한국어로 읽기">한국어</button>
       </div>
-    </section>
-
-    <section id="journal">
-      <div class="container">
-        <div class="section-lead">
-          <div class="section-header">
-            <p class="eyebrow">A journal first</p>
-            <h2><span class="title-line">One line</span> <span class="title-line">is enough.</span></h2>
-          </div>
-          <p class="section-intro-copy">A place for moods, moments, ideas, and the little details worth keeping. Write in your own way, and bring AI into the conversation when you want.</p>
-        </div>
-        <div class="proof-strip proof-strip-journal" aria-label="Moirion journal screens">
-          <figure class="proof-card">
-            <img src="./assets/proof-write.png" alt="Moirion journal writing screen">
-            <figcaption>
-              <strong>Write</strong>
-              <span>Put down one honest thought. That is enough to begin.</span>
-            </figcaption>
-          </figure>
-          <figure class="proof-card">
-            <img src="./assets/proof-archive.png" alt="Moirion journal archive">
-            <figcaption>
-              <strong>Return</strong>
-              <span>Find a day again and open the words you actually wrote.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="journal-principles" aria-label="Journal principles">
-          <article>
-            <span>01</span>
-            <h3>Capture the day</h3>
-            <p>Write as much or as little as you want.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Find it again</h3>
-            <p>Browse your journal and return to a day that matters.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Keep your words</h3>
-            <p>Your original stays separate from summaries and replies.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="conversation">
-      <div class="container">
-        <div class="section-lead">
-          <div class="section-header">
-            <p class="eyebrow">When you want to talk</p>
-            <h2><span class="title-line">The AI begins</span> <span class="title-line">with your entry.</span></h2>
-          </div>
-          <p class="section-intro-copy">Choose something you wrote and ask naturally. Explore a thought, reflect on your day, or simply let the conversation follow your words.</p>
-        </div>
-        <div class="conversation-layout">
-          <figure class="conversation-product">
-            <img src="./assets/proof-ask.png" alt="Moirion conversation grounded in a selected journal entry">
-            <figcaption>One selected entry, one grounded conversation.</figcaption>
-          </figure>
-          <div class="conversation-steps" aria-label="Conversation flow">
-            <article>
-              <span>01</span>
-              <div>
-                <h3>Choose an entry</h3>
-                <p>Open a day or moment you want to revisit.</p>
-              </div>
-            </article>
-            <article>
-              <span>02</span>
-              <div>
-                <h3>Ask naturally</h3>
-                <p>Ask what helped, how you felt, or simply ask it to listen.</p>
-              </div>
-            </article>
-            <article>
-              <span>03</span>
-              <div>
-                <h3>Return to your words</h3>
-                <p>Open the current original whenever exact wording matters.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="local">
-      <div class="container">
-        <div class="local-layout">
-          <div class="section-header">
-            <p class="eyebrow">On your Mac</p>
-            <h2><span class="title-line">Private</span> <span class="title-line">by default.</span></h2>
-            <p class="section-body">Writing, browsing, and opening an original entry work without a cloud account. AI conversation can run through a compatible model installed on your Mac.</p>
-          </div>
-          <div class="local-points">
-            <article class="point-row">
-              <strong>Write without an account</strong>
-              <span>Start a journal directly on the device.</span>
-            </article>
-            <article class="point-row">
-              <strong>Choose when AI appears</strong>
-              <span>Bring a compatible local model into the conversation when you want another perspective.</span>
-            </article>
-            <article class="point-row">
-              <strong>You choose what to share</strong>
-              <span>Choose what to export and which AI connections to use.</span>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="status">
-      <div class="container">
-        <div class="section-lead">
-          <div class="section-header">
-            <p class="eyebrow">In Moirion</p>
-            <h2><span class="title-line">Your words.</span> <span class="title-line">More to explore.</span></h2>
-          </div>
-          <p class="section-intro-copy">Write, revisit, and ask in one quiet place. Choose an entry when you want to talk, and choose where the AI runs.</p>
-        </div>
-        <div class="status-list">
-          <article class="status-card">
-            <span class="status-label">Journal</span>
-            <h3>Write and return</h3>
-            <p>Save a thought, find an earlier day, and open your original entry whenever you want.</p>
-          </article>
-          <article class="status-card">
-            <span class="status-label">Conversation</span>
-            <h3>Talk with an entry</h3>
-            <p>Ask about something you wrote and keep the original close. English is the primary AI language; Korean and French AI conversations are Alpha.</p>
-          </article>
-          <article class="status-card">
-            <span class="status-label">Local AI</span>
-            <h3>AI on your Mac</h3>
-            <p>Run conversations through a compatible model on your Mac, with your journal stored on your device.</p>
-          </article>
-          <article class="status-card">
-            <span class="status-label">Metdol preview</span>
-            <h3>AI on your own PC</h3>
-            <p>In the development preview, send a question from your Mac to a paired Windows PC running Gemma on your local network. Read the reply in Moirion, with the computer and model clearly shown.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container narrow">
-        <div class="section-header">
-          <p class="eyebrow">Before you start</p>
-          <h2>Common questions.</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>What is Moirion?</summary>
-            <p>Moirion is a lightweight private journal. Write first, then use local AI to talk with a day or entry when you want to revisit it.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Do I need an account?</summary>
-            <p>No. You can start using Moirion locally without creating an account.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Does my data leave my computer?</summary>
-            <p>Your journal stays on your device by default. You choose what to export and which connections to use. In the Metdol preview, you confirm each question before it goes to your paired PC and choose whether to include recent conversation.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Do I need a local model before I start?</summary>
-            <p>You can write, browse, and open your entries straight away. Add a compatible local model when you want to talk with your journal.</p>
-          </details>
-          <details class="faq-item">
-            <summary>What does local AI mean?</summary>
-            <p>The model runs on your own computer. Moirion connects your questions with a compatible local model, so you can keep the conversation on your Mac.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Which languages does Moirion support?</summary>
-            <p>The interface is available in English, Korean, and French. English is the primary AI language; Korean and French AI conversations are Alpha. Conversation quality also depends on the model you choose.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Can I use my own PC for AI?</summary>
-            <p>The Metdol preview connects Moirion on Mac with a paired Windows PC on your local network. Choose Metdol for a question, confirm what you are sending, and receive the reply right in Moirion. Your Mac remains the default.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="download">
-      <div class="container narrow">
-        <div class="download-panel">
-          <p class="eyebrow">Release &amp; setup</p>
-          <h2>Mac and iPhone.<br>A place for your words.</h2>
-          <p>App Store releases are in preparation. Find each platform’s release stage and setup below.</p>
-          <dl class="platform-releases" aria-label="Platform release status">
-            <div>
-              <dt>Mac <span class="release-stage">Release in preparation</span></dt>
-              <dd>A local journal with conversations through a compatible model on your Mac.</dd>
-            </div>
-            <div>
-              <dt>iPhone <span class="release-stage">Release in preparation</span></dt>
-              <dd>A personal journal with Apple’s on-device AI on compatible iPhones.</dd>
-            </div>
-            <div>
-              <dt>Computer connections <span class="release-stage">Development preview</span></dt>
-              <dd>Paired Mac and Windows AI connections are being tested separately from the first App Store releases. <a class="text-link" href="https://auxtho.com/products/moirion/#verification">See development demonstrations</a>.</dd>
-            </div>
-          </dl>
-          <details class="compatibility-details" id="compatibility">
-            <summary>Device and AI setup</summary>
-            <div class="compatibility-body">
-              <p><strong>Mac builds:</strong> Apple silicon and macOS 14 or later. Writing, browsing, and searching work independently of AI. For conversations, install Ollama and a compatible local text model on your Mac, then choose it in Moirion. Memory and storage needs depend on the selected model.</p>
-              <p><strong>iPhone builds:</strong> iOS 17 or later for the journal. Apple on-device AI requires iOS 26 or later, an Apple Intelligence-compatible iPhone, Apple Intelligence enabled, and the on-device model ready. Moirion shows model availability in the app.</p>
-              <p><strong>AI languages:</strong> English first. Korean and French AI conversations are Alpha.</p>
-              <p>These are the current build requirements. Final App Store listings will confirm release compatibility and availability.</p>
-            </div>
-          </details>
-          <div class="download-actions">
-            <a class="btn-primary" href="mailto:moirion@auxtho.com?subject=Moirion%20release">Ask about the release</a>
-            <a class="btn-secondary" href="mailto:moirion@auxtho.com?subject=Moirion%20support">Contact support</a>
-          </div>
-          <p class="platform-meta">Get in touch: <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer-grid">
-      <div class="footer-stack">
-        <span class="brand-mark">Moirion</span>
-        <p class="footer-meta">A private journal with local AI.</p>
-        <p class="footer-meta">Built by <a href="https://auxtho.com" target="_blank" rel="noopener noreferrer">Auxtho</a>.</p>
-      </div>
-      <div class="footer-stack">
-        <p class="footer-heading">Product</p>
-        <a href="#journal">Journal</a>
-        <a href="#conversation">Talk with an entry</a>
-        <a href="#local">Local</a>
-        <a href="#status">Explore</a>
-        <a href="#download">Release &amp; setup</a>
-      </div>
-      <div class="footer-stack">
-        <p class="footer-heading">Company</p>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-        <a href="mailto:moirion@auxtho.com">Support</a>
-        <a href="https://auxtho.com" target="_blank" rel="noopener noreferrer">Auxtho</a>
-      </div>
-    </div>
-    <div class="container inception-membership" aria-label="Company membership">
+    <div class="footer-bottom"><span>© 2026 Auxtho Inc.</span><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" hidden>Writing motion: on</button></div>
+    <div class="inception-membership" aria-label="Company membership">
       <div class="inception-membership-logos">
-        <a class="inception-membership-company" href="https://auxtho.com" target="_blank" rel="noopener noreferrer" aria-label="Auxtho">
-          <img src="./assets/auxtho-membership.svg" width="240" height="66" alt="Auxtho">
-        </a>
-        <a class="inception-membership-program" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="Learn about NVIDIA Inception">
-          <img class="inception-membership-badge" src="./assets/nvidia-inception-member.svg" width="155" height="67" alt="NVIDIA Inception Program">
-        </a>
+        <a class="inception-membership-company" href="https://auxtho.com" aria-label="Auxtho"><img src="./assets/auxtho-membership-ink.svg" width="240" height="66" alt="Auxtho"></a>
+        <a class="inception-membership-program" href="https://www.nvidia.com/en-us/startups/" aria-label="NVIDIA Inception program"><img src="./assets/nvidia-inception-member.svg" width="155" height="67" alt="NVIDIA Inception program member badge"></a>
       </div>
-      <p>Auxtho, the company behind Moirion, is a member of NVIDIA Inception.</p>
+      <p data-copy="membership">Auxtho, the company behind Moirion, is a member of NVIDIA Inception.</p>
     </div>
   </footer>
+          </div>
+        </div>
+        <nav class="page-navigation" aria-label="Notebook pages">
+          <a href="#download"><span aria-hidden="true">←</span> <span data-copy="backToRelease">Mac &amp; iPhone</span></a>
+          <a href="#top"><span data-copy="backToStart">Back to the beginning</span> <span aria-hidden="true">↑</span></a>
+        </nav>
+      </section>
+    </div>
+    </div>
+  </main>
 
-  <script src="./assets/moirion.js?v=20261025-clarity" defer></script>
 </body>
 </html>
