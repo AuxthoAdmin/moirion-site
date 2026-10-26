@@ -35,6 +35,10 @@
     E: [21, 'M20 3L6 4L3 25L20 24', 'M5 14L17 13'],
     F: [21, 'M3 25L6 4L21 3', 'M5 14L17 13'],
     I: [12, 'M3 3L12 3', 'M8 3L5 25', 'M1 25L10 25'],
+    O: [25, 'M15 2C2 -1 -3 23 10 26C24 29 29 4 17 2Q12 1 9 5'],
+    P: [23, 'M3 25L6 3', 'M6 4C26 -2 26 16 5 15'],
+    U: [25, 'M5 3L2 18C0 31 18 28 21 17L24 2'],
+    V: [24, 'M3 3L8 26Q18 14 24 2'],
     R: [24, 'M3 25L6 4C25 -1 26 14 5 15', 'M11 15L22 25'],
     S: [21, 'M20 5C13 -4 -1 6 11 13C28 21 9 32 1 23'],
     W: [31, 'M4 3L5 25L17 4L19 25L31 3'],
@@ -134,7 +138,15 @@
       const word = document.createElement('span'); word.className = 'pen-word';
       for (const char of token) {
         const shape = glyph(char, index++);
-        if (!shape) { word.append(document.createTextNode(char)); continue; }
+        if (!shape) {
+          // A future glyph must never leak onto an otherwise blank page.
+          const fallback = document.createElement('span');
+          fallback.textContent = char; fallback.style.opacity = '0';
+          word.append(fallback);
+          strokes.push({ node: fallback, start: length, length: 24, painted: -1, text: true });
+          length += 27;
+          continue;
+        }
         word.append(shape);
         for (const path of shape.querySelectorAll('path')) {
           const distance = Math.max(1, path.getTotalLength());
@@ -157,7 +169,7 @@
     run.strokes.forEach(stroke => {
       const amount = Math.max(0, Math.min(1, (position - stroke.start) / stroke.length));
       if (amount === stroke.painted) return;
-      stroke.node.setAttribute('stroke-dashoffset', String(stroke.length * (1 - amount)));
+      if (!stroke.text) stroke.node.setAttribute('stroke-dashoffset', String(stroke.length * (1 - amount)));
       stroke.node.style.opacity = amount > 0 ? '1' : '0';
       stroke.painted = amount;
     });

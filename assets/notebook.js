@@ -76,7 +76,7 @@
   "skip": "Aller au journal",
   "backToLetter": "Revenir à la lettre",
   "welcomeFirst": "Et votre journée,",
-  "welcomeSecond": "comment était-elle ?",
+  "welcomeSecond": "comment était-elle ?",
   "openGallery": "Entrer dans l’application",
   "insideLabel": "Dans Moirion",
   "insideTitle": "Un endroit où se poser.",
