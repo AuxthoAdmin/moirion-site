@@ -36,6 +36,13 @@
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store, max-age=0
+  X-Moirion-Site-Release: 2026-11-08-notebook-rain
+
+/app-preview
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store, max-age=0
+  X-Moirion-Site-Release: 2026-11-08-notebook-rain
 
 https://moirion.pages.dev/*
   X-Robots-Tag: noindex

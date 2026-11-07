@@ -229,3 +229,14 @@ test('a concealed final sheet cannot keep rain running behind earlier notebook p
   f.holder.concealed = false; f.event('document', 'moirion-motion-change');
   assert.equal(f.messages.at(-1).value.enabled, true);
 });
+
+test('Cloudflare extensionless preview keeps the same connection and framing policy', () => {
+  const headers = '\n' + readFileSync(new URL('../_headers', import.meta.url), 'utf8');
+  for (const route of ['/app-preview.html', '/app-preview']) {
+    const block = headers.split('\n' + route + '\n')[1]?.split(/\n(?=\S)/)[0];
+    assert.ok(block, 'Missing canonical policy route: ' + route);
+    assert.match(block, /connect-src 'none'/);
+    assert.match(block, /frame-ancestors 'self'/);
+    assert.match(block, /Cache-Control: no-store/);
+  }
+});
