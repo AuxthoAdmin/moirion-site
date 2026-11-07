@@ -72,14 +72,16 @@ Location collection is explicitly forbidden: no Geolocation API, IP-region infer
 
 `assets/notebook-rain-engine.js` is a readable, self-contained bundle of five pure Moirion iPhone simulation/painter modules, with its source commit/file hashes in `scripts/rain-engine-source.json`. It has no React or native/app integration. This website snapshot does not change the app source or candidates. The engine is not loaded on the main homepage. `app-preview-host.js` creates a sandboxed iframe only when the final app disclosure opens, destroys it on close, and forwards only a boolean motion state. Off-screen/concealed notebook pages and hidden documents pause it. Language changes recreate the temporary preview with an allowlisted locale.
 
-The preview supports Archive / Write / Talk with fictional examples and temporary editable fields. It provides no saving, API key entry, device pairing, model connection, upload or actual AI response. `notebook-rain.js` runs one <=30 fps loop capped at 1.2 million backing pixels. Only explicit visible input forms shelter rain; navigation and page borders are not colliders. Editing, reduced motion, forced colors, printing and the shared Motion button pause it. The actual temporary text is never read by the rain or host controllers.
+The preview supports Archive / Write / Talk with fictional examples and temporary editable fields. It provides no saving, API key entry, device pairing, model connection, upload or actual AI response. `notebook-rain.js` runs one <=30 fps loop capped at 1.2 million backing pixels. Only explicit visible input forms shelter rain; navigation and page borders are not colliders. Editing does not pause or reset the rain. Reduced motion, forced colors, printing and the shared Motion button pause animation. The actual temporary text is never read by the rain or host controllers.
+
+The visitor can explicitly choose rain, spring petals, summer light, autumn leaves or winter snow. These are imagined landscapes, not a weather service or location-based choice. `preview-seasons.js` is an original bounded Canvas2D model/painter. Winter deposits a shallow, capped snow bank; **Brush off snow / 눈 털기 / Chasser la neige** or two direction reversals while dragging empty background scatter it upwards and clear it. Vertical scrolling and input/form/button gestures cannot trigger clearing. No device-motion permission or sensor is used. Reduced motion clears the bank without shaking or scattering. Closing the preview discards the entire scene and gesture state.
 
 Homepage and preview CSP deny script connections (`connect-src 'none'`); Permissions-Policy denies geolocation and sensors. The iframe allows scripts but not same-origin storage/parent access, forms, navigation or downloads. Its only message is a boolean motion flag, sent to that exact child Window. Runtime assets/fonts are same-origin. Privacy instructions apply to future changes too: do not add visitor collection or weather lookup under the name of a visual effect.
 
 No new dependencies are needed. Validate and build to a **new** ignored directory, preserving existing `dist` and old output:
 
 ```bash
-node --test scripts/notebook-rain.test.mjs
+node --test scripts/notebook-rain.test.mjs scripts/preview-seasons.test.mjs
 MOIRION_SITE_OUTPUT=.qa/<unique-release-folder> node scripts/build-pages.mjs
 ```
 

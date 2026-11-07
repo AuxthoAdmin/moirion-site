@@ -22,6 +22,7 @@ const publicPaths = [
     "notebook.css", "notebook.js", "notebook-pen.js", "notebook-sheet.js",
     "notebook-rain.css", "notebook-rain.js", "notebook-rain-engine.js",
     "app-preview.css", "app-preview.js", "app-preview-host.css", "app-preview-host.js",
+    "preview-seasons.js",
     "moirion.css", "moirion.js", "tailwind.css", "brand-links.css", "brand-links.js",
     "fonts/manrope-variable.ttf", "fonts/newsreader-variable.ttf",
     "fonts/Manrope-OFL.txt", "fonts/Newsreader-OFL.txt",

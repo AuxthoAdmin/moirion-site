@@ -7,24 +7,25 @@ import { createHash } from 'node:crypto';
 const source = readFileSync(new URL('../assets/notebook-rain.js', import.meta.url), 'utf8');
 const engine = readFileSync(new URL('../assets/notebook-rain-engine.js', import.meta.url), 'utf8');
 
-function fixture({ reduced = false, width = 390, height = 844, ratio = 3, contextAvailable = true, surfaces = [] } = {}) {
+function fixture({ reduced = false, width = 390, height = 844, ratio = 3, contextAvailable = true, surfaces = [], seasons = false } = {}) {
   const listeners = new Map(), pending = new Map(), steps = [], sizes = [];
   const root = { dataset: { ambientMotion: 'on' } };
   const document = { hidden: false, documentElement: root };
   document.querySelectorAll = selector => { assert.equal(selector, '[data-rain-obstacle]'); return surfaces; };
   const canvas = { dataset: {}, getBoundingClientRect: () => ({ width, height }), getContext: () => contextAvailable ? { setTransform() {} } : null };
   document.querySelector = selector => { assert.equal(selector, '[data-notebook-rain]'); return canvas; };
-  let serial = 0, paints = 0;
+  let serial = 0, paints = 0, shakes = 0;
   const media = new Map();
-  const emit = (target, name) => (listeners.get(target + ':' + name) ?? []).forEach(fn => fn());
+  const emit = (target, name, event) => (listeners.get(target + ':' + name) ?? []).forEach(fn => fn(event));
   const listen = target => (name, fn) => {
     const key = target + ':' + name;
     listeners.set(key, [...(listeners.get(key) ?? []), fn]);
   };
   document.addEventListener = listen('document');
+  document.dispatchEvent = event => emit('document', event.type, event);
   const forbidden = label => () => { throw new Error('Forbidden privacy API: ' + label); };
   const browser = {
-    document, devicePixelRatio: ratio, queueMicrotask,
+    document, devicePixelRatio: ratio, queueMicrotask, CustomEvent: class { constructor(type) { this.type = type; } },
     addEventListener: listen('window'),
     requestAnimationFrame: fn => { pending.set(++serial, fn); return serial; },
     cancelAnimationFrame: id => pending.delete(id),
@@ -46,11 +47,16 @@ function fixture({ reduced = false, width = 390, height = 844, ratio = 3, contex
     WebSocket: forbidden('WebSocket'), EventSource: forbidden('EventSource'),
     navigator: new Proxy({}, { get: (_, name) => { throw new Error('Unexpected navigator access: ' + String(name)); } }),
   };
+  if (seasons) browser.MoirionSeasons = {
+    scenes: ['spring', 'summer', 'autumn', 'winter'],
+    World: class { resize(w, h) { sizes.push([w, h]); } step(...args) { steps.push(args); } shake() { shakes++; return 1; } },
+    paint: () => { paints++; },
+  };
   for (const name of ['localStorage', 'sessionStorage', 'indexedDB']) Object.defineProperty(browser, name, { get: forbidden(name) });
   browser.window = browser;
   vm.runInNewContext(source, browser, { timeout: 1000 });
   return {
-    canvas, document, root, pending, steps, sizes, get paints() { return paints; },
+    canvas, document, root, pending, steps, sizes, get paints() { return paints; }, get shakes() { return shakes; },
     event: emit,
     preference(query, value) { media.get(query).matches = value; emit(query, 'change'); },
     frames(count, hz = 120, from = 0) {
@@ -123,12 +129,63 @@ test('unsupported canvas leaves the complete document alone', () => {
   assert.equal(f.pending.size, 0); assert.equal(f.steps.length, 0);
 });
 
-test('editing pauses the rain without reading or retaining the field value', async () => {
+test('early input focus keeps rain alive without reading or retaining the field value', async () => {
   const f = fixture();
   f.document.activeElement = { matches: () => true, get value() { throw new Error('Input value must never be read'); } };
-  f.event('document', 'focusin'); assert.equal(f.pending.size, 0);
+  f.event('document', 'focusin'); assert.equal(f.pending.size, 1);
+  f.frames(60); assert.ok(f.steps.length > 0);
   f.document.activeElement = null; f.event('document', 'focusout');
   await Promise.resolve(); assert.equal(f.pending.size, 1);
+});
+
+test('unchanged layout notifications do not reset the canvas or resize the rain world', () => {
+  const f = fixture();
+  assert.equal(f.sizes.length, 1);
+  f.event('window', 'resize'); f.frames(1);
+  assert.equal(f.sizes.length, 1);
+});
+
+test('five scene choices replace state without adding animation loops or reading input', () => {
+  const f = fixture({ seasons: true });
+  f.document.activeElement = { get value() { throw new Error('Field read'); } };
+  for (const scene of ['spring', 'summer', 'autumn', 'winter', 'rain']) {
+    f.root.dataset.previewScene = scene; f.event('document', 'moirion-preview-scene');
+    assert.equal(f.canvas.dataset.scene, scene); assert.equal(f.pending.size, 1);
+    f.frames(5, 30); assert.equal(f.pending.size, 1);
+  }
+  for (const value of ['__proto__', 'constructor', 'not-a-scene']) {
+    f.root.dataset.previewScene = value; f.event('document', 'moirion-preview-scene');
+    assert.equal(f.canvas.dataset.scene, 'rain'); assert.equal(f.pending.size, 1);
+  }
+});
+
+test('scene changes respect reduced motion and the owner motion toggle', () => {
+  const f = fixture({ seasons: true, reduced: true });
+  f.root.dataset.previewScene = 'winter'; f.event('document', 'moirion-preview-scene');
+  assert.equal(f.pending.size, 0); assert.equal(f.canvas.dataset.scene, 'winter');
+  f.preference('(prefers-reduced-motion: reduce)', false); assert.equal(f.pending.size, 1);
+  f.root.dataset.ambientMotion = 'off'; f.event('document', 'moirion-motion-change');
+  f.root.dataset.previewScene = 'summer'; f.event('document', 'moirion-preview-scene');
+  assert.equal(f.pending.size, 0); assert.equal(f.canvas.dataset.scene, 'summer');
+});
+
+test('winter can be cleared by a button or blank-background gesture, never input or vertical scroll', () => {
+  const f = fixture({ seasons: true });
+  f.root.dataset.previewScene = 'winter'; f.event('document', 'moirion-preview-scene');
+  f.event('document', 'moirion-preview-shake'); assert.equal(f.shakes, 1);
+  const background = { matches: () => true, closest: () => null };
+  const input = { matches: () => false, closest: () => ({}), get value() { throw new Error('Input read'); } };
+  const event = (target, x, y, at) => ({ target, pointerId: 1, clientX: x, clientY: y, timeStamp: at });
+  function move(target, vertical = false) {
+    f.event('document', 'pointerdown', event(target, 100, 100, 0));
+    for (const [i, x] of [150, 90, 160].entries()) f.event('document', 'pointermove', event(target, x, vertical ? 180 : 100, 100 + i * 100));
+    f.event('document', 'pointerup');
+  }
+  move(input); assert.equal(f.shakes, 1);
+  move(background, true); assert.equal(f.shakes, 1);
+  move(background); assert.equal(f.shakes, 2);
+  f.root.dataset.previewScene = 'rain'; f.event('document', 'moirion-preview-scene');
+  f.event('document', 'moirion-preview-shake'); move(background); assert.equal(f.shakes, 2);
 });
 
 test('only explicit visible input surfaces shelter rain, never hidden tabs or navigation', () => {

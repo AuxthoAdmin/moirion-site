@@ -29,7 +29,7 @@
     frame.setAttribute('referrerpolicy', 'no-referrer');
     frame.setAttribute('allow', "geolocation 'none'; camera 'none'; microphone 'none'; accelerometer 'none'; gyroscope 'none'; magnetometer 'none'");
     frame.dataset.language = locale;
-    frame.src = `./app-preview.html?lang=${locale}&v=20261108-4`;
+    frame.src = `./app-preview.html?lang=${locale}&v=20261108-seasons-2`;
     frame.addEventListener('load', syncMotion);
     holder.append(frame);
   }

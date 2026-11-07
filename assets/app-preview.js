@@ -4,6 +4,7 @@
   const dictionaries = {
     en,
     ko: {
+      sceneLabel: '머물고 싶은 풍경', sceneRain: '비', sceneSpring: '봄', sceneSummer: '여름', sceneAutumn: '가을', sceneWinter: '겨울', shakeSnow: '눈 털기',
       archive: '기록', write: '쓰기', talk: '대화', writeTitle: '스쳐 가기 전에,', writeIntro: '스친 생각, 작은 순간, 내 말로 남기는 하루.',
       writeLabel: '잠깐, 적어 보세요.', writePlaceholder: '오늘 하루 어땠나요?', ephemeral: '이 미리보기를 닫으면 사라져요. 저장하거나 전송하지 않아요.',
       archiveTitle: '다시 펼쳐보는 하루.', archiveIntro: '잠시 잊고 있던 작은 순간을 만나 보세요.', sampleLabel: '예시 일기', sampleTitle: '조금 돌아온 길',
@@ -13,6 +14,7 @@
       inactive: '저장과 AI는 이 미리보기에서 작동하지 않아요.', privacy: '위치 요청도, 날씨 추적도 없어요.',
     },
     fr: {
+      sceneLabel: 'Une saison où se poser.', sceneRain: 'Pluie', sceneSpring: 'Printemps', sceneSummer: 'Été', sceneAutumn: 'Automne', sceneWinter: 'Hiver', shakeSnow: 'Chasser la neige',
       archive: 'Retrouver', write: 'Écrire', talk: 'Parler', writeTitle: 'Avant que l’instant ne passe.', writeIntro: 'Une pensée, un instant, un peu de votre journée.',
       writeLabel: 'Posez quelques mots.', writePlaceholder: 'Et votre journée, comment était-elle ?', ephemeral: 'Vos mots s’effacent en fermant cet aperçu. Rien n’est enregistré ni transmis.',
       archiveTitle: 'Un jour à rouvrir.', archiveIntro: 'Retrouvez un petit instant que vous aviez presque oublié.', sampleLabel: 'Page imaginée', sampleTitle: 'Le chemin le plus long',
@@ -39,6 +41,25 @@
     window.dispatchEvent(new Event('resize'));
   }));
   document.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => event.preventDefault()));
+  document.documentElement.dataset.previewScene = 'rain';
+  const sceneButtons = [...document.querySelectorAll('[data-scene]')];
+  const snowButton = document.querySelector('[data-snow-shake]');
+  snowButton.title = { en: 'Move the empty background side to side, or brush off the snow.', ko: '빈 배경을 좌우로 흔들거나 버튼으로 눈을 털어 보세요.', fr: 'Faites glisser le fond de côté, ou chassez la neige.' }[locale];
+  sceneButtons.forEach(button => {
+    if (button.dataset.scene !== 'rain' && !window.MoirionSeasons) button.disabled = true;
+    button.addEventListener('click', () => {
+      const next = button.dataset.scene;
+      if (next !== 'rain' && !window.MoirionSeasons?.scenes.includes(next)) return;
+      document.documentElement.dataset.previewScene = next;
+      snowButton.hidden = next !== 'winter';
+      sceneButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      document.dispatchEvent(new CustomEvent('moirion-preview-scene'));
+    });
+  });
+  snowButton.addEventListener('click', () => document.dispatchEvent(new CustomEvent('moirion-preview-shake')));
+  document.addEventListener('moirion-preview-snow-cleared', () => {
+    document.querySelector('[data-snow-status]').textContent = { en: 'Snow brushed away.', ko: '쌓인 눈을 털었어요.', fr: 'La neige s’est envolée.' }[locale];
+  });
   document.documentElement.dataset.ambientMotion = window.parent === window ? 'on' : 'off';
   window.addEventListener('message', event => {
     if (event.source !== window.parent || event.data?.type !== 'moirion-preview-motion' || typeof event.data.enabled !== 'boolean') return;

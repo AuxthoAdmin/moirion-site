@@ -4,11 +4,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Moirion · Screen preview</title>
-  <link rel="stylesheet" href="./assets/notebook-rain.css?v=20261108-4">
-  <link rel="stylesheet" href="./assets/app-preview.css?v=20261108-4">
+  <link rel="stylesheet" href="./assets/notebook-rain.css?v=20261108-seasons-2">
+  <link rel="stylesheet" href="./assets/app-preview.css?v=20261108-seasons-2">
   <script src="./assets/notebook-rain-engine.js?v=20261108-1" defer></script>
-  <script src="./assets/app-preview.js?v=20261108-4" defer></script>
-  <script src="./assets/notebook-rain.js?v=20261108-4" defer></script>
+  <script src="./assets/preview-seasons.js?v=20261108-seasons-2" defer></script>
+  <script src="./assets/app-preview.js?v=20261108-seasons-2" defer></script>
+  <script src="./assets/notebook-rain.js?v=20261108-seasons-2" defer></script>
 </head><body>
   <canvas class="notebook-rain" data-testid="preview-rain" data-notebook-rain aria-hidden="true"></canvas>
   <main class="preview-shell">
@@ -17,6 +18,16 @@
       <button type="button" data-tab="write" aria-pressed="true" data-text="write">Write</button>
       <button type="button" data-tab="talk" aria-pressed="false" data-text="talk">Talk</button>
     </nav>
+    <div class="preview-atmosphere" role="group" aria-labelledby="atmosphere-label">
+      <div class="atmosphere-heading"><p id="atmosphere-label" class="atmosphere-label" data-text="sceneLabel">A place for every season.</p><button type="button" class="snow-shake" data-snow-shake hidden><span aria-hidden="true">↻</span> <span data-text="shakeSnow">Brush off snow</span></button></div>
+      <div class="scene-controls">
+        <button type="button" data-scene="rain" aria-pressed="true"><span class="scene-swatch" aria-hidden="true"></span><span data-text="sceneRain">Rain</span></button>
+        <button type="button" data-scene="spring" aria-pressed="false"><span class="scene-swatch" aria-hidden="true"></span><span data-text="sceneSpring">Spring</span></button>
+        <button type="button" data-scene="summer" aria-pressed="false"><span class="scene-swatch" aria-hidden="true"></span><span data-text="sceneSummer">Summer</span></button>
+        <button type="button" data-scene="autumn" aria-pressed="false"><span class="scene-swatch" aria-hidden="true"></span><span data-text="sceneAutumn">Autumn</span></button>
+        <button type="button" data-scene="winter" aria-pressed="false"><span class="scene-swatch" aria-hidden="true"></span><span data-text="sceneWinter">Winter</span></button>
+      </div>
+    </div>
     <section class="preview-panel" data-panel="write" aria-labelledby="write-title">
       <div class="preview-intro"><p class="preview-eyebrow" data-text="write">Write</p><h1 id="write-title" data-text="writeTitle">Before it slips away.</h1><p data-text="writeIntro">A thought, a small moment, a day in your own words.</p></div>
       <form class="preview-paper preview-write" data-rain-obstacle>
@@ -34,5 +45,6 @@
       <div class="preview-conversation"><p class="preview-caption" data-text="exampleConversation">Example conversation · no live AI</p><p class="preview-question" data-text="question">What was different about that day?</p><p class="preview-answer" data-text="answer">You gave yourself a little more time on the way home.</p><form class="preview-paper preview-talk" data-rain-obstacle><label class="visually-hidden" for="preview-question" data-text="questionLabel">Question draft</label><textarea id="preview-question" rows="1" maxlength="500" spellcheck="false" autocomplete="off" data-placeholder="questionPlaceholder" placeholder="Leave a thought here…"></textarea><span aria-hidden="true" class="preview-arrow">↑</span></form><p class="preview-caption" data-text="inactive">Saving and AI are not active in this preview.</p></div>
     </section>
     <p class="preview-privacy" data-text="privacy">No location access or weather tracking.</p>
+    <span class="visually-hidden" role="status" data-snow-status></span>
   </main>
 </body></html>
