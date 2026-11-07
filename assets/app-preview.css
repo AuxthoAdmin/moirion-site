@@ -1,0 +1,48 @@
+@font-face { font-family: PreviewManrope; src: url('./fonts/manrope-variable.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: PreviewNewsreader; src: url('./fonts/newsreader-variable.ttf') format('truetype'); font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #dce4e0; color: #344b45; }
+body { font: 400 14px/1.65 PreviewManrope, -apple-system, BlinkMacSystemFont, sans-serif; }
+[hidden] { display: none !important; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid #49634f; outline-offset: 3px; }
+.preview-shell { min-height: 100svh; display: flex; flex-direction: column; padding: 18px 22px 14px; gap: 22px; }
+.preview-navigation { display: flex; gap: 5px; width: min(100%, 440px); margin: 0 auto; }
+.preview-navigation button { flex: 1; min-height: 44px; border: 0; border-radius: 15px; background: transparent; }
+.preview-navigation button[aria-pressed=true] { background: #f7faf5d9; box-shadow: 0 2px 8px #344b4508; }
+.preview-panel { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+.preview-intro { padding: 12px 4px; max-width: 420px; }
+.preview-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: #5e766b; }
+h1 { margin: 16px 0 12px; font: 400 clamp(34px, 6vw, 48px)/1.08 PreviewNewsreader, Georgia, serif; letter-spacing: -.035em; }
+h2 { margin: 12px 0; font: 400 28px/1.18 PreviewNewsreader, Georgia, serif; letter-spacing: -.025em; }
+p { margin: 0; }
+.preview-intro>p:last-child { max-width: 31ch; color: #526d60; }
+.preview-paper { background: #fcfdf8f5; border: 1px solid #c9d3ca; border-radius: 22px; padding: 21px; box-shadow: 0 10px 30px #2b403b0a; }
+.preview-write label { display: block; font-size: 13px; }
+.preview-write textarea { display: block; width: 100%; height: 120px; margin: 14px 0; resize: none; }
+textarea { min-width: 0; resize: vertical; background: transparent; border: 0; border-radius: 4px; padding: 4px 0; line-height: 1.65; font-size: 16px; }
+textarea::placeholder { color: #6b8175; opacity: 1; }
+.preview-caption { color: #60776b; font-size: 11px; line-height: 1.8; }
+.preview-entry>p:not(.preview-eyebrow):not(.preview-caption) { font: 400 20px/1.6 PreviewNewsreader, Georgia, serif; }
+.preview-entry .preview-caption { margin-top: 22px; }
+.preview-conversation { display: flex; flex-direction: column; gap: 20px; }
+.preview-question { align-self: flex-end; max-width: 86%; padding: 12px 16px; border-radius: 18px 18px 4px 18px; background: #f8faf6de; }
+.preview-answer { padding: 0 10px; max-width: 88%; }
+.preview-talk { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.preview-talk textarea { width: 100%; resize: none; }
+.preview-arrow { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 50%; background: #496358; color: #fafbf7; opacity: .55; }
+.preview-privacy { margin: 0; font-size: 10px; color: #566f62; text-align: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:lang(ko) { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ko) h1 { font: 400 32px/1.35 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; letter-spacing: -.04em; }
+:lang(ko) h2 { font: 400 23px/1.4 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
+:lang(ko) .preview-entry>p:not(.preview-eyebrow):not(.preview-caption) { font: 400 16px/1.8 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
+@media (min-width: 650px) {
+  .preview-shell { padding: 28px 38px 18px; gap: 35px; }
+  .preview-panel { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 38px; }
+  .preview-intro { padding-bottom: 36px; }
+  .preview-write textarea { height: 220px; }
+}
+@media (max-height: 500px) { .preview-shell { gap: 10px; } .preview-intro { padding: 0; } h1 { margin-top: 8px; } }
+@media (prefers-contrast: more), (forced-colors: active) { .preview-paper { background: Canvas; border-color: CanvasText; } }

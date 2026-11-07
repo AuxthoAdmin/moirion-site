@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Moirion · Screen preview</title>
+  <link rel="stylesheet" href="./assets/notebook-rain.css?v=20261108-4">
+  <link rel="stylesheet" href="./assets/app-preview.css?v=20261108-4">
+  <script src="./assets/notebook-rain-engine.js?v=20261108-1" defer></script>
+  <script src="./assets/app-preview.js?v=20261108-4" defer></script>
+  <script src="./assets/notebook-rain.js?v=20261108-4" defer></script>
+</head><body>
+  <canvas class="notebook-rain" data-testid="preview-rain" data-notebook-rain aria-hidden="true"></canvas>
+  <main class="preview-shell">
+    <nav class="preview-navigation" aria-label="Preview pages">
+      <button type="button" data-tab="archive" aria-pressed="false" data-text="archive">Archive</button>
+      <button type="button" data-tab="write" aria-pressed="true" data-text="write">Write</button>
+      <button type="button" data-tab="talk" aria-pressed="false" data-text="talk">Talk</button>
+    </nav>
+    <section class="preview-panel" data-panel="write" aria-labelledby="write-title">
+      <div class="preview-intro"><p class="preview-eyebrow" data-text="write">Write</p><h1 id="write-title" data-text="writeTitle">Before it slips away.</h1><p data-text="writeIntro">A thought, a small moment, a day in your own words.</p></div>
+      <form class="preview-paper preview-write" data-rain-obstacle>
+        <label for="preview-writing" data-text="writeLabel">Try a few words.</label>
+        <textarea id="preview-writing" maxlength="2000" spellcheck="false" autocomplete="off" data-placeholder="writePlaceholder" placeholder="How was your day?"></textarea>
+        <p class="preview-caption" data-text="ephemeral">Just here, until you close this preview. Nothing is saved or sent.</p>
+      </form>
+    </section>
+    <section class="preview-panel" data-panel="archive" aria-labelledby="archive-title" hidden>
+      <div class="preview-intro"><p class="preview-eyebrow" data-text="archive">Archive</p><h1 id="archive-title" data-text="archiveTitle">A day to return to.</h1><p data-text="archiveIntro">Open a small moment you might have forgotten.</p></div>
+      <article class="preview-paper preview-entry"><p class="preview-eyebrow" data-text="sampleLabel">Example entry</p><h2 data-text="sampleTitle">The longer way home</h2><p data-text="sampleEntry">I took the longer way home today. The air was cool, and for a little while there was nowhere else I needed to be.</p><p class="preview-caption" data-text="sampleNote">An imagined page, just for this preview.</p></article>
+    </section>
+    <section class="preview-panel" data-panel="talk" aria-labelledby="talk-title" hidden>
+      <div class="preview-intro"><p class="preview-eyebrow" data-text="talk">Talk</p><h1 id="talk-title" data-text="talkTitle">Stay with a thought.</h1><p data-text="talkIntro">Your own words close by. A little room to reflect.</p></div>
+      <div class="preview-conversation"><p class="preview-caption" data-text="exampleConversation">Example conversation · no live AI</p><p class="preview-question" data-text="question">What was different about that day?</p><p class="preview-answer" data-text="answer">You gave yourself a little more time on the way home.</p><form class="preview-paper preview-talk" data-rain-obstacle><label class="visually-hidden" for="preview-question" data-text="questionLabel">Question draft</label><textarea id="preview-question" rows="1" maxlength="500" spellcheck="false" autocomplete="off" data-placeholder="questionPlaceholder" placeholder="Leave a thought here…"></textarea><span aria-hidden="true" class="preview-arrow">↑</span></form><p class="preview-caption" data-text="inactive">Saving and AI are not active in this preview.</p></div>
+    </section>
+    <p class="preview-privacy" data-text="privacy">No location access or weather tracking.</p>
+  </main>
+</body></html>

@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#eeeee7">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="moirion-site-release" content="2026-10-27-notebook-preview">
+  <meta name="moirion-site-release" content="2026-11-08-notebook-rain">
   <link rel="canonical" href="https://moirion.com/">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
@@ -31,7 +31,9 @@
   <link rel="stylesheet" href="./assets/notebook.css?v=20261027-footer-5">
   <script src="./assets/notebook-pen.js?v=20261027-footer-5" defer></script>
   <script src="./assets/notebook-sheet.js?v=20261027-footer-5" defer></script>
-  <script src="./assets/notebook.js?v=20261027-footer-5" defer></script>
+  <script src="./assets/notebook.js?v=20261108-rain-1" defer></script>
+  <link rel="stylesheet" href="./assets/app-preview-host.css?v=20261108-4">
+  <script src="./assets/app-preview-host.js?v=20261108-4" defer></script>
   <link rel="stylesheet" href="/assets/brand-links.css?v=20261027-1">
   <script src="/assets/brand-links.js?v=20261027-1" defer></script>
 </head>
@@ -102,8 +104,13 @@
         <p class="eyebrow" data-copy="insideLabel">Inside Moirion</p>
         <h2 id="inside-title" data-copy="insideTitle">Make yourself at home.</h2>
         <p class="chapter-intro" data-copy="insideIntro">A place to write, find an earlier day, and talk with an entry you choose.</p>
+        <p class="app-preview-note" data-copy="previewNote">A visual preview. Text disappears when you close it. Saving and AI are not active here.</p>
+        <div class="app-preview-frame" data-app-preview></div>
+        <noscript><p>The actual app screenshots are available below.</p></noscript>
+        <details class="actual-screens"><summary><span data-copy="actualScreens">Actual app screenshots</span><span class="details-plus" aria-hidden="true">+</span></summary>
         <figure class="app-capture"><img src="./assets/proof-write.png" width="1440" height="1200" loading="lazy" decoding="async" alt="Actual Moirion writing screen on Mac"><figcaption data-copy="captureLabel">Moirion on Mac · actual app screen</figcaption></figure>
         <details class="more-screens"><summary><span data-copy="moreScreens">See the archive and conversation</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="screen-pair"><figure><img src="./assets/proof-archive.png" width="1440" height="1489" loading="lazy" decoding="async" alt="Actual Moirion archive on Mac"><figcaption data-copy="archiveScreen">Return to your original entry.</figcaption></figure><figure><img src="./assets/proof-ask.png" width="1440" height="1200" loading="lazy" decoding="async" alt="Actual Moirion conversation on Mac"><figcaption data-copy="askScreen">Talk with an entry you choose.</figcaption></figure></div></details>
+        </details>
       </section>
         </details>
         <div class="practical-notes">
@@ -122,7 +129,7 @@
         <span aria-hidden="true">/</span>
         <button type="button" lang="fr" data-language="fr" aria-pressed="false" aria-label="Lire en français">FR</button>
       </div>
-    <div class="footer-bottom"><span>© 2026 Auxtho Inc.</span><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" hidden>Writing motion: on</button></div>
+    <div class="footer-bottom"><span>© 2026 Auxtho Inc.</span><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" hidden>Motion: on</button></div>
     <div class="inception-membership" aria-label="Company membership">
       <div class="inception-membership-logos">
         <a data-brand-link="https://auxtho.com/" draggable="true" class="inception-membership-company" href="https://auxtho.com" aria-label="Auxtho"><img src="./assets/auxtho-membership-ink.svg" draggable="false" width="240" height="66" alt="Auxtho"></a>

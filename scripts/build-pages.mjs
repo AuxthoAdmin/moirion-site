@@ -1,13 +1,15 @@
 import { cp, mkdir, rm, readFile, writeFile } from "node:fs/promises";
 import { minify } from "terser";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const output = join(root, "dist");
+const output = process.env.MOIRION_SITE_OUTPUT ? resolve(root, process.env.MOIRION_SITE_OUTPUT) : join(root, "dist");
+if (relative(root, output).startsWith('..') || output === resolve(root)) throw new Error('Output must be a child of the site checkout');
 
 const publicPaths = [
   "404.html",
+  "app-preview.html",
   "_headers",
   "android-chrome-192x192.png",
   "android-chrome-512x512.png",
@@ -18,6 +20,8 @@ const publicPaths = [
     "auxtho-membership-ink.svg", "nvidia-inception-member.svg",
     "proof-write.png", "proof-archive.png", "proof-ask.png",
     "notebook.css", "notebook.js", "notebook-pen.js", "notebook-sheet.js",
+    "notebook-rain.css", "notebook-rain.js", "notebook-rain-engine.js",
+    "app-preview.css", "app-preview.js", "app-preview-host.css", "app-preview-host.js",
     "moirion.css", "moirion.js", "tailwind.css", "brand-links.css", "brand-links.js",
     "fonts/manrope-variable.ttf", "fonts/newsreader-variable.ttf",
     "fonts/Manrope-OFL.txt", "fonts/Newsreader-OFL.txt",
@@ -31,8 +35,14 @@ const publicPaths = [
   "terms.html",
 ];
 
-await rm(output, { recursive: true, force: true });
-await mkdir(output, { recursive: true });
+if (process.env.MOIRION_SITE_OUTPUT) {
+  // Explicit release outputs are always new; preserve dist and all old builds.
+  await mkdir(dirname(output), { recursive: true });
+  await mkdir(output);
+} else {
+  await rm(output, { recursive: true, force: true });
+  await mkdir(output, { recursive: true });
+}
 
 for (const relativePath of publicPaths) {
   await mkdir(dirname(join(output, relativePath)), { recursive: true });

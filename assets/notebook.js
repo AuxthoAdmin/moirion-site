@@ -3,6 +3,8 @@
 (() => {
   const copyNodes = [...document.querySelectorAll('[data-copy]')];
   const english = Object.fromEntries(copyNodes.map(node => [node.dataset.copy, node.textContent]));
+  english.motionOn = 'Motion: on';
+  english.motionOff = 'Motion: off';
   const korean = {
     lastPage: '마지막 페이지', turnPage: '다음 장으로',
     creditsLabel: '공책의 마지막 장에서', creditsTitle: '끝에 남기는 몇 가지.',
@@ -57,8 +59,10 @@
     membership: 'Moirion을 만드는 Auxtho는 NVIDIA Inception 프로그램 회원사입니다.',
     motionOn: 'Writing motion: on', motionOff: 'Writing motion: off',
   };
-  korean.motionOn = '글쓰기 효과: 켜짐';
-  korean.motionOff = '글쓰기 효과: 꺼짐';
+  korean.motionOn = '움직임 효과: 켜짐';
+  korean.motionOff = '움직임 효과: 꺼짐';
+  korean.previewNote = '화면 미리보기입니다. 입력한 글은 닫으면 사라져요. 저장과 AI는 여기서 작동하지 않아요.';
+  korean.actualScreens = '실제 앱 화면 보기';
 
   const french = {
   "lastPage": "Une dernière page",
@@ -109,8 +113,10 @@
   "terms": "Conditions d’utilisation",
   "support": "Contact",
   "membership": "Auxtho, la société qui crée Moirion, est membre du programme NVIDIA Inception.",
-  "motionOn": "Écriture animée : activée",
-  "motionOff": "Écriture animée : désactivée"
+  "motionOn": "Mouvements : activés",
+  "motionOff": "Mouvements : désactivés",
+  "previewNote": "Un aperçu à explorer. Vos mots s’effacent à sa fermeture. Ni sauvegarde ni IA ne sont actives ici.",
+  "actualScreens": "Captures réelles de l’application"
 };
   const dictionaries = { en: english, ko: korean, fr: french };
   const resolveLocale = value => Object.hasOwn(dictionaries, value) ? value : "en";
@@ -167,12 +173,12 @@
   const motionAllowed = () => supportsInk && !motionDisabled && !readingMode && !printing && !reducedMotion.matches && !forcedColors.matches;
 
   function updateMotionLabel() {
+    const enabled = motionAllowed();
+    document.documentElement.dataset.ambientMotion = enabled ? 'on' : 'off';
+    document.dispatchEvent(new CustomEvent('moirion-motion-change'));
     if (!motionButton) return;
-    const active = motionAllowed() && stationary;
-    motionButton.textContent = locale !== 'en'
-      ? dictionaries[locale][active ? 'motionOn' : 'motionOff']
-      : `Writing motion: ${active ? 'on' : 'off'}`;
-    motionButton.setAttribute('aria-pressed', String(active));
+    motionButton.textContent = dictionaries[locale][enabled ? 'motionOn' : 'motionOff'];
+    motionButton.setAttribute('aria-pressed', String(enabled));
   }
 
   function showAllText() {
@@ -636,7 +642,7 @@
   }
   motionButton?.addEventListener('click', () => {
     // The button reflects the actual state, including browser-Find fallback.
-    motionDisabled = motionAllowed() && stationary;
+    motionDisabled = motionAllowed();
     readingMode = false;
     configureLayout();
     queuePaint();
