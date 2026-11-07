@@ -103,6 +103,46 @@ test('resizing retains settled snow area when the height cap is not reached', ()
   assert.ok(Math.abs(world.snowArea - area) < 1e-8);
 });
 
+test('autumn leaves land, retain their colours and accumulate within a shallow bounded floor', () => {
+  const api = library(), world = new api.World('autumn', seeded()); world.resize(390, 844);
+  const p = world.particles[0];
+  p.x = 195; p.y = 843;
+  const identity = { kind: p.kind, tone: p.tone, size: p.size };
+  world.step(1 / 30);
+  assert.equal(world.leafPile.length, 1, 'a leaf that reaches the floor must remain in the scene');
+  for (const [key, value] of Object.entries(identity)) assert.equal(world.leafPile[0][key], value);
+  assert.ok(world.leafPile[0].y >= 0 && world.leafPile[0].y <= world.maxLeafDepth);
+  assert.ok(p.y < 0, 'the next falling leaf starts above the scene');
+  const settledCount = world.leafBase.length;
+  for (let i = 0; i < 600; i++) {
+    world.particles[i % world.particles.length].y = world.height - 1;
+    world.step(1 / 30);
+  }
+  assert.equal(world.leafBase.length, settledCount, 'the base layer is retained under new leaves');
+  assert.equal(world.leafPile.length, 100);
+  assert.ok(world.leafBase.length + world.leafPile.length <= 160);
+  assert.ok(new Set([...world.leafBase, ...world.leafPile].map(p => p.tone)).size >= 5);
+  assert.ok(world.leafProfile.every(n => n >= 0 && n <= world.maxLeafDepth));
+  world.resize(844, 390); world.resize(280, 240);
+  for (const leaf of [...world.leafBase, ...world.leafPile]) {
+    for (const value of Object.values(leaf)) assert.ok(Number.isFinite(value));
+    assert.ok(leaf.x >= 0 && leaf.x <= world.width);
+    assert.ok(leaf.y >= 0 && leaf.y <= world.maxLeafDepth);
+  }
+  const before = JSON.stringify(world), {ctx} = paintContext();
+  api.paint(ctx, world); assert.equal(JSON.stringify(world), before);
+});
+
+test('summer paints clear blue daylight and a warm sun, without changing the model', () => {
+  const api = library(), world = new api.World('summer', seeded()); world.resize(390, 844);
+  const {ctx, gradients} = paintContext(), before = JSON.stringify(world);
+  api.paint(ctx, world);
+  const sky = gradients[0].map(([, hex]) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
+  assert.ok(sky[0][2] > sky[0][0] + 60 && sky[0][1] > sky[0][0], 'zenith must be blue rather than the old green pool');
+  assert.ok(gradients.some(stops => stops.some(([, hex]) => hex === '#fffdf3')), 'sun has a bright warm core');
+  assert.equal(JSON.stringify(world), before);
+});
+
 function ui(locale) {
   const root = { dataset: {}, lang: 'en' }, events = [], listeners = new Map();
   function button(dataset) { return { dataset, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(name, fn) { this[name] = fn; } }; }

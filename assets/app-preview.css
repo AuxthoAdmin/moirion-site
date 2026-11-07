@@ -3,7 +3,7 @@
 * { box-sizing: border-box; }
 :root { --preview-backdrop: #dce4e0; --preview-ink: #2d4138; --preview-muted: #2e4338; --preview-paper: #fcfdf8f5; --preview-border: #c9d3ca; --preview-accent: #496358; }
 :root[data-preview-scene=spring] { --preview-backdrop: #e5e3dc; --preview-ink: #4f4249; --preview-muted: #56414c; --preview-paper: #fffbf7f5; --preview-border: #d7c5c8; --preview-accent: #74556a; }
-:root[data-preview-scene=summer] { --preview-backdrop: #d7e1cd; --preview-ink: #1b3025; --preview-muted: #1e3327; --preview-paper: #fffdf4f5; --preview-border: #bfd0b9; --preview-accent: #3d6a52; }
+:root[data-preview-scene=summer] { --preview-backdrop: #c1e1f1; --preview-ink: #15364a; --preview-muted: #17394c; --preview-paper: #fffef5f5; --preview-border: #afcddd; --preview-accent: #2b5c80; }
 :root[data-preview-scene=autumn] { --preview-backdrop: #e6d7bd; --preview-ink: #443425; --preview-muted: #443425; --preview-paper: #fff9ecf5; --preview-border: #d8c4a5; --preview-accent: #836340; }
 :root[data-preview-scene=winter] { --preview-backdrop: #dbe1eb; --preview-ink: #314258; --preview-muted: #314258; --preview-paper: #fafbfff5; --preview-border: #c5d0df; --preview-accent: #526e8c; }
 html, body { margin: 0; min-height: 100%; background: var(--preview-backdrop); color: var(--preview-ink); }
@@ -29,7 +29,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--preview-
 .scene-swatch { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px #29423915; }
 [data-scene=rain] .scene-swatch { background: linear-gradient(135deg, #e2ebe4, #8ba6a4); }
 [data-scene=spring] .scene-swatch { background: linear-gradient(135deg, #f8e4e0, #d99db6); }
-[data-scene=summer] .scene-swatch { background: linear-gradient(135deg, #f4e7aa, #74aa93); }
+[data-scene=summer] .scene-swatch { background: linear-gradient(135deg, #fff4c4, #70b5e7); }
 [data-scene=autumn] .scene-swatch { background: linear-gradient(135deg, #e3bd67, #a96442); }
 [data-scene=winter] .scene-swatch { background: linear-gradient(135deg, #f0f3fe, #a8bed9); }
 .preview-panel { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
