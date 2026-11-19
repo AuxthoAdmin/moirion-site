@@ -52,6 +52,7 @@ img { display: block; max-width: 100%; height: auto; }
 .language-choices button span { color: var(--muted); transition: transform .25s ease; }
 .language-choices button:hover span { transform: translateX(4px); }
 .language-choices button:disabled { cursor: default; }
+.beta-gate-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: .75rem; }
 .welcome { min-height: 92svh; padding: 3rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .eyebrow { font-size: .75rem; font-weight: 600; line-height: 1.6; letter-spacing: .15em; color: var(--green); text-transform: uppercase; }
 .welcome h1, .cover-title { margin: 1.5rem 0 1rem; font: 400 clamp(4.2rem, 9vw, 8.2rem)/.96 var(--title-font); letter-spacing: -.055em; }
@@ -87,6 +88,11 @@ img { display: block; max-width: 100%; height: auto; }
 .primary-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 2.25rem; max-width: 100%; min-height: 50px; padding: .8rem 1.4rem; background: var(--green); color: var(--paper); border-radius: 100px; font-size: .875rem; line-height: 1.5; text-decoration: none; }
 .primary-link:hover { background: #344f3b; }
 .contact-note { margin-top: .85rem; font-size: .8125rem; line-height: 1.8; color: var(--muted); overflow-wrap: anywhere; }
+.welcome { position: relative; }
+.welcome-beta { position: absolute; top: 1rem; right: 1.5rem; }
+.iphone-beta h3 { color: var(--green); font-size: 1rem; line-height: 1.5; }
+.iphone-beta p { max-width: 54ch; margin-top: .35rem; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+.iphone-beta .primary-link { margin: .8rem 0 .2rem; }
 
 /* Colophon: disclosures and all footer information belong to the final sheet. */
 .credits-viewport { margin: 0 var(--gutter); }
