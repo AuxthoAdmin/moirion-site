@@ -15,7 +15,7 @@ const publicPaths = [
   "android-chrome-512x512.png",
   "apple-touch-icon.png",
   ...[
-    "favicon-32x32.png", "favicon-16x16.png", "og-image.png",
+    "favicon-32x32.png", "favicon-16x16.png", "og-image.png", "og-moirion-brand.png", "moirion-wordmark.svg",
     "logo-mark-dark.svg", "logo-mark-light.png",
     "auxtho-membership-ink.svg", "nvidia-inception-member.svg",
     "proof-write.png", "proof-archive.png", "proof-ask.png",

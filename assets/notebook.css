@@ -89,6 +89,7 @@ img { display: block; max-width: 100%; height: auto; }
 .primary-link:hover { background: #344f3b; }
 .contact-note { margin-top: .85rem; font-size: .8125rem; line-height: 1.8; color: var(--muted); overflow-wrap: anywhere; }
 .welcome { position: relative; }
+.cover-brand { position: absolute; top: 1rem; left: 1.5rem; width: clamp(7.25rem, 17vw, 10.5rem); max-width: calc(50% - 1.5rem); height: auto; }
 .welcome-beta { position: absolute; top: 1rem; right: 1.5rem; }
 .iphone-beta h3 { color: var(--green); font-size: 1rem; line-height: 1.5; }
 .iphone-beta p { max-width: 54ch; margin-top: .35rem; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
@@ -121,7 +122,7 @@ details[open]>summary>.details-plus { transform: rotate(45deg); }
 .site-footer { margin-top: 1.4rem; padding: .6rem 0 0; text-align: center; }
 .footer-main { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
 .footer-main .wordmark { font: italic 2.7rem/1.2 Newsreader, Georgia, serif; color: var(--green); gap: .65rem; }
-.footer-main .wordmark img { width: 1.8rem; height: 1.8rem; }
+.footer-main .wordmark img { width: 10.25rem; height: auto; }
 .site-footer .language-switch { justify-content: center; margin-top: .5rem; }
 .footer-main p { margin-top: .2rem; font-size: .8125rem; color: var(--muted); }
 .footer-main nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
