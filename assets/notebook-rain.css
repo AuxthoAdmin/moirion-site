@@ -1,0 +1,12 @@
+/* The notebook remains dry and readable; only the world behind it moves. */
+body { isolation: isolate; }
+.notebook-rain {
+  position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh;
+  z-index: 0; display: block; pointer-events: none; user-select: none;
+  contain: strict;
+}
+main, .language-gate { position: relative; z-index: 1; }
+.ambient-note { margin-top: .75rem; font-size: .6875rem; line-height: 1.7; color: var(--muted); }
+@media print, (forced-colors: active) {
+  .notebook-rain { display: none; }
+}

@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moirion — Privacy</title>
+  <meta name="moirion-privacy-revision" content="2026-12-03">
   <meta name="description" content="How Moirion keeps your journal local and puts sharing in your hands.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0d1012">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
-  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261123-moirion-brand">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=20261123-moirion-brand">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261123-moirion-brand">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://moirion.com/privacy.html">
   <link rel="stylesheet" href="/assets/tailwind.css">
   <link rel="stylesheet" href="/assets/moirion.css?v=20261025-clarity">
+  <link rel="stylesheet" href="/assets/brand-links.css?v=20261027-1">
+  <script src="/assets/brand-links.js?v=20261027-1" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container">
-      <a class="site-brand" href="/" aria-label="Moirion home">
-        <img class="brand-logo" src="/assets/logo-mark-light.png" alt="" aria-hidden="true">
+      <a data-brand-link="https://moirion.com/" draggable="true" class="site-brand" href="/" aria-label="Moirion home">
+        <img class="brand-logo" src="/apple-touch-icon.png?v=20261123-moirion-brand" draggable="false" alt="" aria-hidden="true">
         <span class="brand-copy">
           <span class="brand-mark">Moirion</span>
           <span class="brand-meta">by Auxtho</span>
@@ -49,44 +52,176 @@
         <p class="section-body">How Moirion handles your journal and your choices.</p>
       </div>
 
+      <nav class="legal-card" aria-label="Privacy policy language">
+        <a href="#policy-en" lang="en">English</a> &middot; <a href="#policy-ko" lang="ko">한국어</a> &middot; <a href="#policy-fr" lang="fr">Français</a> &middot; <a href="#beta-guide">Beta participation</a>
+      </nav>
       <section class="legal-card">
-        <h3>First free App Store releases</h3>
-        <p>The Mac and iPhone releases described here are in preparation. <a href="/#download">Platform release status and setup</a> distinguish those releases from connected development previews.</p>
+        <h2>Current app and beta scope</h2>
+        <p>This notice covers the Moirion apps in the initial TestFlight beta and this website. The initial iPhone TestFlight beta was offered in the United States and South Korea. See the <a href="/#download">release page</a> for current App Store availability. Windows companion onboarding is outside the initial beta scope.</p>
       </section>
+      <article id="policy-en" lang="en" aria-labelledby="heading-en">
+        <h2 id="heading-en">English</h2>
+        <section class="legal-card">
+          <h3>Operator and privacy contact</h3>
+          <p>Moirion is provided by <strong>옥소 주식회사 (Auxtho Inc.)</strong>, Republic of Korea. Business registration number: <strong>683-88-03815</strong>. Registered/correspondence address: <strong>서울특별시 강남구 도곡로 112, 2층 201-23호(도곡동)</strong>. English address rendering: Room 201-23, 2F, 112, Dogok-ro, Gangnam-gu, Seoul 06258, Republic of Korea. Privacy and support contact: <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a>. The owner plans to review support three times per week and aims to provide an initial reply within three business days; this is not a guarantee of resolution within that period. This contact does not require you to send your private journal, passwords or keys.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Your journal and AI</h3>
+          <p>Moirion is a personal journal from Auxtho. Basic writing, drawing, browsing and local search do not require a Moirion account or an AI model. Entries and local processing remain on your devices unless you explicitly use one of the transfer/export functions described below. This release does not enable managed cloud AI or user API-key AI. On a compatible iPhone, optional AI uses Apple's on-device model; Mac AI uses a compatible locally installed model. AI output may be inaccurate and does not replace professional advice. Moirion does not send your journal to an Auxtho service for model training.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Computers you approve</h3>
+          <p>Computer connections operate on the same local network, not through an Auxtho relay or remote cellular connection. Discovery does not authorize access. Device trust, destination/context selection and question-specific approvals are distinct. An ordinary AI request from iPhone to a paired Mac sends the current question without previous conversation or selected journal text. An approved question about a selected Mac entry is a separate action. You can also opt in to keeping new entries, drawings, and later saved revisions as independent copies on your Mac while both apps are on screen and unlocked on the same local network. Earlier entries and conversations are excluded from this keeping function. This is not two-way edit/delete synchronization. Deleting an original or revoking a connection does not automatically remove an already transferred copy. Manage copies on each receiving device.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Optional iPhone weather, motion and photos</h3>
+          <p>Local weather is optional and starts only after the in-app disclosure and your location permission. The iPhone rounds a location fix to an approximately 20 km area before requesting Apple Weather through WeatherKit. Apple receives that area and the connection information needed for the request; journal content and a Moirion user identifier are not added. Moirion does not retain a location/movement history; it stores the enabled preference locally and caches weather/attribution temporarily in memory. Location acquisition stops after the area is obtained and weather retrieval pauses in the background. You can turn weather off or choose another background; declining permission does not block journaling. Apple's own privacy practices apply to its service. The weather attribution control opens Apple's supplied information.</p>
+          <p>Motion for decorative backgrounds is processed on your device without recording or sharing it. The weather feature described here is available on iPhone.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Photos you attach and albums you search</h3>
+          <p>In Write, you can attach up to 12 photos to an entry, with or without text. You choose each photo. The originals stay in Apple Photos. Moirion encrypts the links to them on your iPhone. If you remove a link, the original stays in Photos. You can tap a linked photo to read the text in the image and see where it was taken, if a location was recorded.</p>
+          <p>If you ask Moirion to find travel photos, it asks for Full Access to Photos so you can choose an album. It searches only the album you choose, even if you have never attached those photos to an entry. Apple Vision analyzes images and visible text on your iPhone. Moirion also checks the dates and any locations recorded in Photos. If nearby photos in time suggest a location, the result is marked as an estimate. Photos available only in iCloud are not downloaded for this search.</p>
+          <p>Moirion keeps your album selection encrypted on your device. Your conversation keeps the question and a text summary of the results. Photos, recognized text and coordinates used in the search are processed on your device and are not sent to Auxtho. You can clear the album selection in Moirion or change Photos access in iPhone Settings.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Recovery, security and deletion</h3>
+          <p>Moirion's iPhone records, drawings and conversations are excluded from iOS device backups; their keys stay on this device. Restoring an iPhone device backup does not restore those records. Portable iPhone recovery is a separate passphrase-encrypted export of written entries, dates, drawings and confirmed corrections you choose to save. It excludes device keys, connection permissions, conversation requests, drafts, background settings, photo attachments and imported documents. It is a separate format from Mac backup. Mac backup/recovery protects its archive with encryption; not every live Mac journal file is encrypted by the app. Device/OS security and any FileVault protection are separate. Protect your recovery secret and files: Auxtho does not receive them through the export operation and cannot recover a lost passphrase. A Files/storage provider you select may sync the exported file under its own terms.</p>
+          <p>Local records remain under your control until you remove them through the app or manage their storage. Exported files, receiving-device copies and provider backups must be managed separately. Moirion has no account to delete in this release; local data removal and revoking device trust are separate from account deletion. We cannot remotely erase a file we do not hold, and removal here does not promise forensic erasure or deletion of another provider's backups.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Downloads, diagnostics and contact</h3>
+          <p>In the normal Mac release configuration, automatic runtime/model setup actions are disabled. If you choose the download option, Moirion opens the official Ollama download page in your external browser; runtime and model installation are handled separately from your journal. They receive the requested resource and connection information; Moirion does not attach journal entries or questions to an installer download. Those requests differ from subsequent local model questions. External websites, mail and file providers have their own privacy practices.</p>
+          <p>The support-information control copies limited app version/platform/language/status information locally. It does not automatically send a report, journal, conversation, key or device identity to Auxtho. If you choose to email support, send only what is necessary and avoid passwords, keys and private entries. You can contact <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a> about privacy or information you voluntarily sent; this is separate from private App Review contact information. This policy does not promise that every external provider retains no connection data.</p>
+          <p>Support is user-initiated: Auxtho receives your reply email address, bug report or usage question and any information you choose to include. Moirion does not automatically submit bug reports or upload your private journal to support. The local support-information copy is not a submission. We use received material only to handle the support, privacy or safety concern you raised, not for marketing or model training. Do not send your full journal, passwords, private keys or recovery passphrase. We can explain owner-held recovery steps, but we have no company-held journal backup or device key from which to restore your records and cannot recover a lost recovery passphrase.</p>
+          <p>Support material is kept only while needed for that support and agreed follow-up purpose, and is deleted without delay when no longer necessary. If an applicable law requires a separate record to be retained, its actual legal basis and period must be identified and that record kept separately. You may contact the same address about the information you sent or request its deletion. Support mail is received and hosted directly through Google Workspace Gmail. The owner reports no additional forwarding, ticket service or separate retention. Google’s applicable service terms govern its processing, recovery periods and backups; deleting a message from the inbox is not the same as completing deletion throughout the provider’s systems. Email-provider handling and backups are separate; this does not promise immediate erasure of every provider copy or remote deletion of records on your devices.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Beta participation and TestFlight</h3>
+          <p>Our existing Google Workspace invoice identifies <strong>Google Asia Pacific Pte. Ltd. (Singapore)</strong> as the billing supplier. The supplier's country does not identify where a particular message is stored. Google's <a href="https://cloud.google.com/terms/data-processing-addendum">Data Processing Addendum</a>, subject to applicable data-location commitments, permits processing in countries where Google or its subprocessors maintain facilities.</p>
+          <p>If you email to register beta interest, Auxtho receives your reply address, device type and message for participation and agreed follow-up, not advertising or model training. The purpose-limited retention/deletion and Google Workspace handling above also apply. No journal content is requested.</p>
+          <p>TestFlight separately shares diagnostic and usage information with Apple and Auxtho, plus feedback you send. That collection cannot be disabled while testing. Public-link participation hides invitation name/email from the developer, not diagnostics. Read the <a href="#beta-guide">beta notice</a> and <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple's notice</a> before joining.</p>
+        </section>
+      </article>
+      <article id="policy-ko" lang="ko" aria-labelledby="heading-ko">
+        <h2 id="heading-ko">한국어</h2>
+        <section class="legal-card">
+          <h3>운영자와 개인정보 문의</h3>
+          <p>Moirion의 운영자는 <strong>옥소 주식회사 (Auxtho Inc.)</strong>이며 대한민국에 등록된 법인입니다. 사업자등록번호는 <strong>683-88-03815</strong>, 등록·우편수령 주소는 <strong>서울특별시 강남구 도곡로 112, 2층 201-23호(도곡동)</strong>입니다. 개인정보·지원 문의는 <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a>으로 연락하실 수 있습니다. 담당자는 주3회 문의를 확인하고 3영업일 이내 첫 회신을 목표로 합니다. 해당 기간 내 해결 완료를 보장하는 뜻은 아닙니다. 문의를 위해 개인 일기 전체나 암호·키를 보낼 필요는 없습니다.</p>
+        </section>
+        <section class="legal-card">
+          <h3>기록과 AI</h3>
+          <p>Moirion은 Auxtho의 개인 기록 앱입니다. 기본 글쓰기·그림·기록 보기·로컬 검색에는 Moirion 계정이나 AI 모델이 필요하지 않습니다. 아래 전송·내보내기를 직접 선택하지 않으면 기록과 로컬 처리는 사용자 기기에 남습니다. 이번 버전은 관리형 클라우드 AI와 사용자 API 키 AI를 활성화하지 않습니다. 지원 iPhone의 선택적 AI는 Apple 기기 내 모델을, Mac AI는 호환되는 로컬 설치 모델을 사용합니다. AI 응답은 부정확할 수 있으며 전문적인 조언을 대신하지 않습니다. 모델 학습을 위해 일기를 Auxtho 서비스로 보내지 않습니다.</p>
+        </section>
+        <section class="legal-card">
+          <h3>승인한 컴퓨터</h3>
+          <p>컴퓨터 연결은 같은 로컬 네트워크에서 작동하며 Auxtho 중계나 원격 셀룰러 연결을 제공하지 않습니다. 검색됐다는 이유로 접근이 허용되지는 않습니다. 기기 신뢰, 대상·문맥 선택, 질문별 승인은 구분됩니다. iPhone에서 연결한 Mac에 보내는 일반 AI 질문은 이전 대화나 선택 기록 없이 현재 질문만 보냅니다. 선택한 Mac 기록에 대한 승인된 질문은 별도 동작입니다. 같은 로컬 네트워크에서 두 앱이 화면에 열려 있고 잠금 해제된 동안 새 기록과 이후 저장한 수정본·그림의 독립 사본을 Mac에 보관하도록 선택할 수도 있습니다. 이전 기록·대화는 이 보관 기능에서 제외합니다. 이는 양방향 수정·삭제 동기화가 아닙니다. 원본 삭제나 연결 철회로 이미 전송된 사본이 자동 삭제되지 않으므로 받는 기기에서도 관리해야 합니다.</p>
+        </section>
+        <section class="legal-card">
+          <h3>선택적 iPhone 날씨·동작·사진</h3>
+          <p>현재 날씨는 앱 내 안내에 동의하고 기기 위치 권한을 허용한 경우에만 사용합니다. iPhone에서 위치를 약 20km 지역으로 반올림한 뒤 WeatherKit으로 Apple Weather에 요청합니다. Apple은 그 지역과 요청에 필요한 접속 정보를 받으며 일기 내용이나 Moirion 사용자 식별자는 첨부되지 않습니다. Moirion은 위치·이동 이력을 저장하지 않습니다. 사용 여부는 기기에 저장하고 날씨·출처 정보는 메모리에 임시 보관합니다. 지역을 얻으면 위치 취득을 멈추고 백그라운드에서는 날씨 조회를 일시 중지합니다. 날씨를 끄거나 다른 배경을 선택할 수 있으며 권한을 거절해도 일기를 쓸 수 있습니다. Apple 서비스에는 Apple의 개인정보 처리 조건이 적용되며 날씨 출처 버튼에서 Apple 제공 정보를 열 수 있습니다.</p>
+          <p>장식 배경에 쓰는 움직임은 기기 안에서 처리하며 기록하거나 공유하지 않습니다. 여기에 설명한 날씨 기능은 iPhone에서 이용할 수 있습니다.</p>
+        </section>
+        <section class="legal-card">
+          <h3>일기에 붙인 사진과 여행 앨범 검색</h3>
+          <p>쓰기에서 일기 한 편에 사진을 최대 12장까지 직접 골라 붙일 수 있습니다. 글 없이 사진만 남겨도 됩니다. 원본은 Apple 사진 앱에 있고, Moirion은 사진을 다시 열기 위한 연결 정보만 이 iPhone에 암호화해 저장합니다. 일기에서 사진을 빼도 원본은 사진 앱에 남습니다. 연결한 사진을 눌러 사진 속 글자와 촬영 위치를 확인할 수 있습니다. 위치는 사진에 저장된 경우에만 표시합니다.</p>
+          <p>대화에서 여행 사진을 찾으려면 먼저 검색할 앨범을 고릅니다. 앨범 목록을 열 때 사진 ‘전체 접근’ 권한이 필요하며, 검색하는 범위는 직접 고른 앨범 하나입니다. 일기에 미리 붙여두지 않은 사진도 찾을 수 있습니다. iPhone의 Apple Vision이 사진의 모습과 글자를 읽고, Moirion은 촬영 날짜와 사진에 저장된 위치를 함께 봅니다. 위치가 없는 사진은 촬영 시각이 가까운 다른 사진에서 장소를 짐작한 경우 ‘추정’으로 표시합니다. 검색을 위해 iCloud에만 있는 사진을 내려받지는 않습니다.</p>
+          <p>선택한 앨범의 연결 정보는 기기에 암호화해 저장합니다. 대화에는 질문과 결과를 요약한 글이 남습니다. 검색에 사용한 사진, 인식한 글자, 촬영 좌표는 기기 안에서 처리하며 Auxtho로 전송하지 않습니다. Moirion에서 앨범 선택을 해제하거나 iPhone 설정에서 사진 접근 권한을 바꿀 수 있습니다.</p>
+        </section>
+        <section class="legal-card">
+          <h3>복구·보안·삭제</h3>
+          <p>Moirion의 iPhone 기록·그림·대화는 iOS 기기 백업에서 제외되며 키는 해당 기기에 남습니다. iPhone 기기 백업 복원으로 이 기록이 복원되지는 않습니다. 별도 휴대용 복구는 사용자가 저장하는 비밀문구 암호화 파일로 글 기록·날짜·그림·확인한 정정을 포함합니다. 기기 키·연결 권한·대화 요청·초안·배경 설정·사진 첨부·가져온 문서는 포함하지 않습니다. Mac 백업과는 다른 형식입니다. Mac 백업·복구는 보관 파일을 암호화하지만 실제 Mac 일기의 모든 파일을 앱이 암호화하는 것은 아닙니다. 운영체제·기기 보안 및 FileVault는 별개입니다. 복구 비밀과 파일을 안전하게 보관하세요. 내보내기 자체가 이를 Auxtho에 보내지는 않으며 분실한 비밀문구를 Moirion이 복구할 수 없습니다. 선택한 파일·저장 제공자는 자체 조건에 따라 동기화할 수 있습니다.</p>
+          <p>로컬 기록은 앱에서 제거하거나 저장 공간을 관리하기 전까지 사용자가 관리합니다. 내보낸 파일·수신 기기 사본·제공자 백업은 따로 관리해야 합니다. 이번 버전에는 삭제할 Moirion 계정이 없습니다. 로컬 데이터 제거·기기 신뢰 철회와 계정 삭제는 다릅니다. Auxtho가 보유하지 않은 파일을 원격 삭제할 수 없으며 삭제가 복구 불가능한 물리적 소거나 다른 제공자 백업 삭제를 보장하지 않습니다.</p>
+        </section>
+        <section class="legal-card">
+          <h3>다운로드·진단·문의</h3>
+          <p>Mac의 일반 출시 설정에서는 실행기·모델 자동 설치 동작이 꺼져 있습니다. 다운로드를 선택하면 외부 브라우저로 Ollama 공식 다운로드 페이지를 열며 실행기·모델 설치는 일기 처리와 별도로 진행됩니다. 해당 제공자는 요청한 자료와 접속 정보를 받습니다. 설치 파일 다운로드에 일기나 질문을 첨부하지 않으며 이후 로컬 모델 질문 처리와도 별개입니다. 외부 웹사이트·메일·파일 제공자는 자체 개인정보 처리 조건을 적용합니다.</p>
+          <p>지원 정보 버튼은 앱 버전·플랫폼·언어·상태 일부를 로컬로 복사합니다. 신고·일기·대화·키·기기 식별 정보를 Auxtho에 자동 전송하지 않습니다. 지원 메일을 직접 보내는 경우 필요한 정보만 보내고 암호·키·개인 기록은 피하세요. 개인정보나 직접 보낸 자료에 관한 문의 주소는 <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a>입니다. 비공개 App Review 연락처와는 다릅니다. 이 안내는 모든 외부 제공자의 접속 정보 무보존을 약속하지 않습니다.</p>
+          <p>지원은 사용자가 직접 연락하는 방식입니다. Auxtho는 답장을 위한 이메일 주소, 버그 제보·사용 질문과 사용자가 직접 포함한 자료를 받습니다. 앱이 버그 리포트를 자동 제출하거나 개인 일기를 지원팀으로 업로드하지 않으며, 지원 정보의 로컬 복사도 전송이 아닙니다. 받은 자료는 해당 지원·개인정보·안전 문의 처리에만 사용하고 마케팅이나 모델 학습에 사용하지 않습니다. 일기 전체·암호·개인키·복구 비밀문구를 보내지 마세요. 사용자 보유 복구 파일의 사용법은 안내할 수 있지만 회사에 기록 사본이나 기기 키가 없으므로 이를 대신 복원하거나 잃어버린 복구 비밀문구를 찾아드릴 수 없습니다.</p>
+          <p>지원 자료는 문의 및 합의한 후속 처리 목적에 필요한 동안만 보유하고, 불필요해지면 지체 없이 파기합니다. 별도 법령에 따라 보존할 자료가 있다면 실제 근거와 기간을 확인해 분리 관리합니다. 직접 보낸 자료의 확인·삭제 요청도 같은 주소로 연락할 수 있습니다. 지원 메일은 Google Workspace Gmail에서 직접 수신·보관하며, 운영자는 별도 자동 전달·티켓 서비스·추가 보관을 사용하지 않습니다. Google의 처리·복구 기간·백업에는 해당 서비스 조건이 적용되고 받은편지함에서 지우는 것과 제공자 전체 시스템 파기는 다릅니다. 메일 제공자의 처리·백업은 별개이며 모든 제공자 사본의 즉시 삭제나 사용자 기기 기록의 원격 삭제를 보장하는 뜻은 아닙니다.</p>
+        </section>
+        <section class="legal-card">
+          <h3>베타 참여·TestFlight</h3>
+          <p>기존 Google Workspace 청구서의 공급 법인은 <strong>Google Asia Pacific Pte. Ltd.(싱가포르)</strong>입니다. 공급 법인의 소재국이 개별 메일의 저장 국가를 뜻하지는 않습니다. Google의 <a href="https://cloud.google.com/terms/data-processing-addendum">데이터 처리 부속약정</a>은 적용되는 데이터 위치 약정 등을 전제로 Google이나 하위처리자가 시설을 둔 국가에서 처리할 수 있다고 설명합니다.</p>
+          <p>베타 참여 의향을 이메일로 보내면 Auxtho는 회신 주소·기기 종류·메시지를 참여 연락과 합의한 후속 처리에만 사용하며 광고·모델 학습에 쓰지 않습니다. 위 목적 한정 보관·삭제와 Google Workspace 처리 설명이 동일하게 적용됩니다. 일기 원문은 요청하지 않습니다.</p>
+          <p>TestFlight는 별도로 진단·사용 정보와 직접 보낸 피드백을 Apple·Auxtho에 공유하며 테스트 중 이 자동 수집을 끌 수 없습니다. 공개 링크는 개발자에게 초대 이름·이메일을 숨기지만 진단 공유를 없애지는 않습니다. 참여 전 <a href="#beta-guide">베타 안내</a>와 <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple 안내</a>를 확인해 주세요.</p>
+        </section>
+      </article>
+      <article id="policy-fr" lang="fr" aria-labelledby="heading-fr">
+        <h2 id="heading-fr">Français</h2>
+        <section class="legal-card">
+          <h3>Éditeur et contact pour la confidentialité</h3>
+          <p>Moirion est proposé par <strong>옥소 주식회사 (Auxtho Inc.)</strong>, société enregistrée en République de Corée. Numéro d’immatriculation fiscale : <strong>683-88-03815</strong>. Adresse enregistrée/de correspondance : <strong>서울특별시 강남구 도곡로 112, 2층 201-23호(도곡동)</strong> ; transcription anglaise : Room 201-23, 2F, 112, Dogok-ro, Gangnam-gu, Seoul 06258, Republic of Korea. Contact confidentialité et assistance : <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a>. Le responsable prévoit de consulter les demandes trois fois par semaine et vise une première réponse sous trois jours ouvrés ; il ne s’agit pas d’une garantie de résolution dans ce délai. Ne transmettez pas votre journal complet, vos mots de passe ou vos clés pour demander de l’aide.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Votre journal et l’IA</h3>
+          <p>Moirion est un journal personnel proposé par Auxtho. Écrire, dessiner, consulter les notes et effectuer une recherche locale ne nécessite ni compte Moirion ni modèle d’IA. Les notes et les traitements locaux restent sur vos appareils, sauf lorsque vous choisissez les fonctions de transfert ou d’export ci-dessous. Cette version n’active ni IA cloud gérée ni IA avec clé API personnelle. Sur un iPhone compatible, l’IA facultative utilise le modèle embarqué d’Apple ; sur Mac, un modèle compatible installé localement. Les réponses peuvent être inexactes et ne remplacent pas un avis professionnel. Moirion n’envoie pas votre journal à un service Auxtho pour entraîner un modèle.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Les ordinateurs que vous approuvez</h3>
+          <p>Les connexions utilisent le même réseau local, sans relais Auxtho ni connexion cellulaire distante. La découverte d’un appareil ne donne pas accès aux données. La confiance, le choix du destinataire et du contexte, et l’accord pour chaque question sont distincts. Une question d’IA ordinaire envoyée depuis l’iPhone au Mac associé ne joint ni conversation antérieure ni texte du journal. Une question autorisée portant sur une note choisie du Mac est une action distincte. Vous pouvez aussi choisir de conserver de nouvelles notes, leurs dessins et leurs révisions enregistrées comme copies indépendantes sur votre Mac, lorsque les deux apps sont à l’écran et déverrouillées sur le même réseau local. Les notes antérieures et conversations sont exclues de cette conservation. Ce n’est pas une synchronisation bidirectionnelle des modifications ou suppressions. Effacer l’original ou révoquer une connexion n’efface pas automatiquement une copie déjà transmise : gérez-la aussi sur l’appareil destinataire.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Météo, mouvement et photos facultatifs sur iPhone</h3>
+          <p>La météo locale commence uniquement après l’information dans l’app, votre accord et l’autorisation de localisation. L’iPhone arrondit une position à une zone d’environ 20 km avant une requête à Apple Weather via WeatherKit. Apple reçoit cette zone et les informations de connexion nécessaires, sans texte du journal ni identifiant utilisateur Moirion ajouté. Moirion ne conserve pas d’historique des positions ou déplacements. Le choix d’activation reste local ; la météo et les attributions sont temporairement en mémoire. La localisation s’arrête une fois la zone obtenue et les requêtes météo sont suspendues en arrière-plan. Vous pouvez désactiver la météo ou choisir un autre fond ; refuser l’accès n’empêche pas d’écrire. Les pratiques d’Apple s’appliquent à son service ; le contrôle d’attribution ouvre les informations fournies par Apple.</p>
+          <p>Les mouvements utilisés pour animer les fonds sont traités sur votre appareil, sans enregistrement ni partage. La fonction météo décrite ici est disponible sur iPhone.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Photos jointes au journal et recherche dans un album de voyage</h3>
+          <p>Lorsque vous rédigez une note, vous pouvez y joindre jusqu’à 12 photos de votre choix, avec ou sans texte. Les originaux restent dans l’app Photos d’Apple. Moirion chiffre sur votre iPhone les liens qui permettent de les retrouver. Retirer une photo d’une note laisse l’original dans Photos. Touchez une photo associée pour lire le texte qu’elle contient ou voir son lieu de prise de vue, s’il a été enregistré.</p>
+          <p>Si vous demandez à Moirion de retrouver des photos de voyage, l’app demande un accès complet à Photos pour vous permettre de choisir un album. La recherche porte uniquement sur cet album, même si vous n’avez jamais joint ces photos à une note. Apple Vision analyse les images et le texte visible sur votre iPhone. Moirion consulte aussi les dates et les lieux de prise de vue enregistrés. Si d’autres photos prises à des heures proches suggèrent un lieu, le résultat est présenté comme une estimation. La recherche ne télécharge pas les photos disponibles uniquement dans iCloud.</p>
+          <p>Moirion conserve le choix de l’album sous forme chiffrée sur votre appareil. La discussion garde votre question et un résumé écrit des résultats. Les photos, le texte reconnu et les coordonnées utilisés pour la recherche sont traités sur votre appareil et ne sont pas envoyés à Auxtho. Vous pouvez retirer l’album de la sélection dans Moirion ou modifier l’accès à Photos dans les réglages de l’iPhone.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Récupération, sécurité et suppression</h3>
+          <p>Les notes, dessins et conversations Moirion sur iPhone sont exclus des sauvegardes iOS ; leurs clés restent sur cet appareil. Restaurer une sauvegarde de l’iPhone ne restaure pas ces notes. La récupération portable distincte est un export chiffré par phrase secrète de notes écrites, dates, dessins et corrections confirmées, que vous choisissez d’enregistrer. Il exclut les clés d’appareil, autorisations de connexion, requêtes de conversation, brouillons, réglages de fond, pièces jointes photo et documents importés. Son format est distinct de la sauvegarde Mac. La sauvegarde/récupération Mac chiffre son archive ; tous les fichiers actifs du journal Mac ne sont pas chiffrés par l’app. La sécurité du système, de l’appareil et FileVault est distincte. Protégez les secrets et les fichiers : l’export ne les envoie pas à Auxtho et Moirion ne peut pas retrouver une phrase secrète perdue. Le fournisseur de stockage choisi peut les synchroniser selon ses propres conditions.</p>
+          <p>Vous gérez les notes locales jusqu’à leur suppression dans l’app ou la gestion de leur stockage. Les exports, copies sur d’autres appareils et sauvegardes de fournisseurs se gèrent séparément. Cette version n’a pas de compte Moirion à supprimer. Retirer des données locales ou révoquer la confiance d’un appareil est distinct d’une suppression de compte. Auxtho ne peut pas effacer à distance un fichier qu’elle ne détient pas ; une suppression ne garantit ni effacement physique irréversible ni suppression des sauvegardes d’un autre fournisseur.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Téléchargements, diagnostics et contact</h3>
+          <p>Dans la configuration normale de la version Mac, les actions d’installation automatique du moteur ou des modèles sont désactivées. Le choix de téléchargement ouvre le site officiel d’Ollama dans votre navigateur externe ; l’installation reste distincte de votre journal. Ils reçoivent la ressource demandée et les informations de connexion. Moirion ne joint ni journal ni question au téléchargement d’un programme d’installation, distinct des questions ultérieures au modèle local. Les sites, messageries et fournisseurs de fichiers externes ont leurs propres pratiques.</p>
+          <p>Le contrôle d’informations d’assistance copie localement une sélection de version, plateforme, langue et état de l’app. Il n’envoie pas automatiquement de signalement, journal, conversation, clé ou identité d’appareil à Auxtho. Si vous choisissez d’écrire à l’assistance, limitez les informations au nécessaire et évitez mots de passe, clés et notes privées. Contact pour la confidentialité ou des informations volontairement transmises : <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a>. Ce contact est distinct des coordonnées privées App Review. Cette politique ne promet pas l’absence de conservation d’informations de connexion par tous les fournisseurs externes.</p>
+          <p>L’assistance intervient à votre initiative : Auxtho reçoit votre adresse de réponse, votre signalement de bogue ou votre question d’utilisation, ainsi que les informations que vous choisissez de joindre. Moirion n’envoie pas automatiquement de rapport de bogue ni votre journal privé à l’assistance ; la copie locale des informations de support n’est pas un envoi. Les éléments reçus servent uniquement à traiter votre demande d’assistance, de confidentialité ou de sécurité, et non au marketing ou à l’entraînement de modèles. N’envoyez ni journal complet, ni mot de passe, clé privée ou phrase secrète de récupération. Nous pouvons expliquer l’utilisation de votre fichier de récupération, mais nous ne détenons ni sauvegarde de votre journal ni clé d’appareil permettant une restauration et ne pouvons retrouver une phrase secrète perdue.</p>
+          <p>Les éléments d’assistance ne sont conservés que pendant la durée nécessaire à la demande et au suivi convenu, puis supprimés sans délai lorsqu’ils ne sont plus nécessaires. Si une loi impose la conservation d’un élément, sa base et sa durée effectives doivent être identifiées et cet élément conservé séparément. La même adresse permet de demander des informations ou la suppression des données envoyées. Les demandes sont reçues et hébergées directement dans Google Workspace Gmail ; selon la confirmation du responsable, aucun transfert automatique, outil de tickets ou stockage supplémentaire n’est utilisé. Les conditions applicables de Google régissent ses traitements, délais de récupération et sauvegardes ; supprimer un message de la boîte de réception ne signifie pas que sa suppression est achevée dans tous les systèmes du fournisseur. Les traitements et sauvegardes du fournisseur de messagerie sont distincts ; il ne s’agit pas d’une garantie d’effacement immédiat de toutes ses copies ou d’effacement à distance de vos notes locales.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Participation à la bêta et TestFlight</h3>
+          <p>Notre facture Google Workspace existante identifie <strong>Google Asia Pacific Pte. Ltd. (Singapour)</strong> comme fournisseur facturant le service. Le pays du fournisseur ne désigne pas le lieu de stockage d’un message particulier. Sous réserve des engagements applicables de localisation, l’<a href="https://cloud.google.com/terms/data-processing-addendum">avenant de Google relatif au traitement des données</a> permet le traitement dans les pays où Google ou ses sous-traitants disposent d’installations.</p>
+          <p>Pour un intérêt exprimé par courriel, Auxtho utilise l’adresse de réponse, le type d’appareil et le message uniquement pour la participation et le suivi convenu, sans publicité ni entraînement de modèles. Les règles de conservation, suppression et messagerie ci-dessus s’appliquent. N’envoyez pas votre journal.</p>
+          <p>TestFlight partage séparément diagnostics, utilisation et retours avec Apple et Auxtho, sans désactivation pendant le test. Un lien public masque le nom et le courriel d’invitation au développeur, pas les diagnostics. Consultez les <a href="#beta-guide">informations bêta</a> et la <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">notice Apple</a>.</p>
+        </section>
+      </article>
+      <article id="beta-guide" lang="en" aria-labelledby="heading-beta">
+        <h2 id="heading-beta">Beta participation &amp; data notice</h2>
+        <section class="legal-card">
+          <h3>Beta invitations and support</h3>
+          <p>Moirion is a free personal journal for iPhone and Mac, with optional local AI. This notice applies to iPhone TestFlight participants in the <strong>United States and South Korea</strong>. For support with an existing invitation, contact <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a>. Please keep private entries and credentials out of your email.</p>
+          <p>Auxtho receives your sender email address and whatever you include in your message. Your device type helps us understand compatibility; your address lets us reply about beta participation. No full name, phone number, address or location is requested. Please do not send journal entries, conversation transcripts, passwords, API keys, device certificates or recovery passphrases. Receiving email is separate from the app's local journal processing.</p>
+          <p>Interest correspondence is used only for participation and agreed follow-up, not advertising audiences or AI training. We keep it only while needed for those purposes and delete it when no longer needed. You can request deletion at the same address. Mail is received directly through Google Workspace Gmail; the owner's existing account has no additional forwarding or retention service. Provider recovery periods and backups are separate from deletion in the mailbox. This is not a promise of immediate erasure of every provider copy.</p>
+          <p>If we later offer a TestFlight public link, you can join without first emailing Auxtho. Do not use the current registration email list as an advertising audience.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Before installing through TestFlight</h3>
+          <p>TestFlight automatically collects crash and usage information and shares it with the developer, Auxtho. You cannot opt out of that collection while testing. Shared details include device model/identifier, OS and app versions, installs, sessions and crashes. Feedback you submit, including screenshots and comments, is also shared. Email invitations can expose your invitation name/address to the developer; joining only through a public link hides those fields from the developer, but does not stop diagnostic or usage sharing. Apple may use the connection IP to estimate location for regional availability. Apple's retention differs by data type; beta feedback is retained for one year and crash/usage data may be retained until bugs are resolved. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple's TestFlight privacy notice</a>.</p>
+          <p>Auxtho intends to use beta feedback and diagnostics only to evaluate and improve Moirion and handle the concern you send, not for advertising or model training. Do not include private content in feedback. A crash report's availability is not a promise that a log can never contain sensitive information.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Your journal and optional connections</h3>
+          <p>In the prepared candidates, Moirion does not automatically upload journal entries, drawings or conversations to Auxtho servers. Writing, reopening and local search do not need an AI model. Optional iPhone AI needs compatible Apple hardware/OS with the on-device model ready. Mac AI needs a compatible locally installed model. AI can be inaccurate; it is not professional advice. Managed cloud AI and personal API-key AI are disabled in these candidates.</p>
+          <p>Optional computer requests go to a trusted computer on the same local network. Ordinary AI requests from iPhone to a paired Mac send the current question only; a question about a selected Mac entry and keeping new entry copies are separate approved operations. Received copies and exported recovery files do not disappear when the original is deleted. The Windows ordinary-owner setup path is not yet accepted for public beta onboarding, so no working public setup instructions are promised here.</p>
+          <p>Optional iPhone weather starts only after the in-app agreement and location permission. The app rounds location to an approximately 20 km area before requesting Apple Weather; Apple receives that area and necessary connection information. Moirion does not retain a location/movement history. Choosing a file provider for a recovery export or a runtime/model download provider involves that provider's own processing. This is not a claim that no information ever leaves the device, or that every live Mac journal file is encrypted by the app.</p>
+        </section>
+        <section class="legal-card">
+          <h3>Feedback and recovery</h3>
+          <p>For a bug report, describe the action, expected result and observed result. Device model, OS and app build are useful; share only what is necessary. Use a made-up example where possible. Crop or redact private content from screenshots, and check them before sending. Do not send a full journal or an unreviewed diagnostic dump.</p>
+          <p>Auxtho can explain owner-held recovery steps, but does not hold a journal backup or key from which to restore your records and cannot recover a lost recovery passphrase. The existing support target is three mailbox checks per week and an initial reply within three business days; this is a target, not a resolution guarantee.</p>
+        </section>
+      </article>
       <section class="legal-card">
-        <h3>Free iPhone app</h3>
-        <p>Moirion does not require an account and Auxtho does not collect your journal entries, conversations, contact details, or usage data through the free iPhone app. Entries and conversations are created when you write or talk in the app and are kept on your iPhone. They are used to show your journal, let you find past entries, and answer a question you choose to ask about them.</p>
+        <h3>Website atmosphere</h3>
+        <p>The app screen preview at the back of the notebook runs only in your browser. Text you type into it exists only in that temporary preview and disappears when you close it. Saving and live AI are not active there. The preview does not request your location, infer your region from your IP address, contact a weather service, read your journal, or transmit your text. It adds no analytics, tracking cookies, or visitor identifier. Ordinary page and asset delivery still passes through our hosting provider, Cloudflare; this statement does not claim that serving a website requires no network or that the provider processes no connection information.</p>
       </section>
-      <section class="legal-card">
-        <h3>AI and sharing</h3>
-        <p>The free iPhone app uses Apple's on-device model on compatible devices when it is available. Moirion does not send your journal or questions to Auxtho, an external AI service, or a third-party SDK. Metdol, cloud AI, user API keys, and Moirion's backup and restore are unavailable in this iPhone release. If you contact support, the message and address you choose to send are used to respond to you; support correspondence is separate from the app's journal data.</p>
-      </section>
-      <section class="legal-card">
-        <h3>Storage and deletion</h3>
-        <p>Your iPhone entries and conversations remain on the device until you delete them in Moirion, reset the app's data, or remove the app. Moirion does not retain a server copy of this data. Moirion's protected records, drawings, and conversations are excluded from iOS device backups, and their encryption keys stay on this iPhone. Restoring an iPhone backup or moving to another iPhone does not restore these records. You can stop using the AI feature at any time by not starting a conversation; writing and reading remain available.</p>
-      </section>
-      <section class="legal-card">
-        <h3>Mac and optional connections</h3>
-        <p>The Mac app starts with local records and local-only AI. Writing, reading, and searching remain available without an AI model. Auxtho does not receive a server copy of your Mac journal through these local features.</p>
-        <p>The first free Mac App Store release uses local models running on your Mac. Questions and journal excerpts are not sent to Google Gemini or another external AI service. Auxtho does not collect your journal entries, conversations, or app usage data through this release.</p>
-        <p>Saved Mac entries and conversations are not encrypted by Moirion. Drafts use keys held in this Mac's Keychain, and portable backups are encrypted separately. macOS account permissions and FileVault, when enabled, protect local files. Pairing keys stay on their device and are excluded from backups and exports; restoring records does not grant model or transfer permissions.</p>
-      </section>
-      <section class="legal-card">
-        <h3>Connected development versions</h3>
-        <p>These features apply only to development versions that enable them; they are separate from the first free App Store releases. Before a question goes to a paired computer, Moirion shows the destination and asks you to confirm. Ordinary iPhone questions do not include journal entries, photos, or earlier conversation turns. In the Mac Metdol preview, recent conversation turns are included only when you select them; journal entries and drawings are not attached.</p>
-        <p>Opening a selected Mac entry on a paired iPhone requires separate approval and does not automatically save it to the iPhone journal. Questions about it use that original on the Mac, with earlier exchanges included only when selected.</p>
-        <p>If you enable automatic keeping on both devices, new iPhone entries and drawings are copied to the paired Mac while both apps are on screen and unlocked on the same local network. Earlier entries and conversations are excluded. Later edits or deletions on the iPhone do not change copies already kept on the Mac. You can manage those separate copies on the Mac; they are not an iPhone device backup.</p>
-      </section>
-      <section class="legal-card">
-        <h3>Recovery files in development versions</h3>
-        <p>When portable recovery is enabled in an iPhone development version, you can explicitly save a passphrase-encrypted recovery file containing written entries, dates, drawings, and confirmed corrections to a location you choose in Files. Restoring it creates a separate collection and preserves known local deletions. Drafts, conversations, backgrounds, attachments, imported documents, device keys, and connection permissions are excluded. Keep the file and its passphrase separately; Moirion cannot recover a lost passphrase.</p>
-        <p>The Files location you choose may belong to iCloud or another storage provider. That provider handles the file under its own settings. Moirion does not automatically upload your journal to Auxtho.</p>
-      </section>
-      <section class="legal-card">
-        <h3>Support</h3>
-        <p>For product questions or data-related requests, contact <a href="mailto:moirion@auxtho.com">moirion@auxtho.com</a>.</p>
-      </section>
-      <p class="site-note">Last updated: 2026-10-25</p>
+      <p class="site-note">Last updated: 2026-12-03</p>
     </div>
   </main>
 

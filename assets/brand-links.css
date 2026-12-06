@@ -1,0 +1,6 @@
+/* Keep the link as the native drag target, including over its image. */
+[data-brand-link] img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}

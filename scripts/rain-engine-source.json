@@ -1,0 +1,15 @@
+{
+  "sourceRepository": "moirion-conversation-dev/iphone",
+  "sourceCommit": "df0b63a488e281eb72dc614975944864183bd83f",
+  "sourceFiles": {
+    "src/lib/living-background.ts": "f618f11f9f0fe2b8086681e13c14166de68ee03137355a093af9b9560a7148fd",
+    "src/lib/living-background-painter.ts": "1ae130f337716944df1bf9b48b6d72fec15d0ed0dac1d21c9205684a2b1bd3ed",
+    "src/lib/rain-physics.ts": "fe1b8ae3fb39136d78884cc8239a7fe38154b01e68d9c62d57ae82aedf110be8",
+    "src/lib/rain-lens.ts": "e2f0e4f78438274e44905ef851a303e08781d41ea3b1ba88ef4d81f520a72639",
+    "src/lib/rain-surface.ts": "e6831a604e5cfb3951a28995432e7cc01414610c2f3a4bdb16a81ed3e8e95cdb"
+  },
+  "artifact": "assets/notebook-rain-engine.js",
+  "artifactSHA256": "041e588c46c984d1a5c384d02869c2732d12b5d7b5d1dcc80d2bad9a85d9768c",
+  "esbuildVersion": "0.28.2",
+  "scope": "Pure in-memory simulation and 2D painter only. No app/native integration."
+}

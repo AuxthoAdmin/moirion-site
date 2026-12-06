@@ -1,30 +1,56 @@
+/*
+  Strict-Transport-Security: max-age=2592000
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), accelerometer=(), gyroscope=(), magnetometer=()
+  X-Content-Type-Options: nosniff
+  X-Moirion-Security-Revision: 2026-12-06
+
 /
-  Cache-Control: no-store, max-age=0
-  X-Moirion-Site-Release: 2026-10-25-release-clarity
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
 
 /index.html
-  Cache-Control: no-store, max-age=0
-  X-Moirion-Site-Release: 2026-10-25-release-clarity
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
 
 /privacy.html
-  Cache-Control: no-store, max-age=0
-  X-Moirion-Site-Release: 2026-10-25-release-clarity
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
 
 /privacy
-  Cache-Control: no-store, max-age=0
-  X-Moirion-Site-Release: 2026-10-25-release-clarity
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
 
 /terms
-  Cache-Control: no-store, max-age=0
-  X-Moirion-Site-Release: 2026-10-25-release-clarity
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
 
 /terms.html
-  Cache-Control: no-store, max-age=0
-  X-Moirion-Site-Release: 2026-10-25-release-clarity
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
 
 /404.html
-  Cache-Control: no-store, max-age=0
-  X-Moirion-Site-Release: 2026-10-25-release-clarity
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+
+/app-preview.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+
+/app-preview
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-11-23-moirion-brand
 
 https://moirion.pages.dev/*
   X-Robots-Tag: noindex
