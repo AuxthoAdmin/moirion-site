@@ -2,129 +2,155 @@
    No form, AI request, analytics, or remote font is used by this preview. */
 (() => {
   const copyNodes = [...document.querySelectorAll('[data-copy]')];
-  const english = Object.fromEntries(copyNodes.map(node => [node.dataset.copy, node.textContent]));
+  const english = Object.fromEntries(copyNodes.map(node => [node.dataset.copy, node.dataset.english ?? node.textContent]));
   english.motionOn = 'Motion: on';
   english.motionOff = 'Motion: off';
-  const korean = {
-    lastPage: '마지막 페이지', turnPage: '다음 장으로',
-    creditsLabel: '공책의 마지막 장에서', creditsTitle: '끝에 남기는 몇 가지.',
-    backToRelease: 'Mac과 iPhone', backToStart: '처음으로 돌아가기',
-    letterGreeting: '이 편지를 읽는 당신에게,',
-    letterOpening: '어떤 하루는 이야기가 되고, 어떤 하루는 한 문장이 되죠. 모두 여기에 남겨도 좋아요.',
-    letterWrite: '조금만 적어보세요. 스친 생각, 작은 순간, 내 말로 남기는 하루.',
-    letterReturn: '생각날 때 돌아오세요. 날짜를 찾고, 그날의 내가 남긴 말을 읽어보세요.',
-    letterAsk: '기록에 말을 걸어요. 한 편을 골라 AI와 이야기하고, 원문도 함께 살펴보세요.',
-    letterClose: '일기는 기본적으로 내 기기에 보관해요. 나의 말, 나의 공간이니까요.',
-    letterSignOff: '당신의 작은 순간 곁에서,',
-    skip: '일기 내용으로 바로 가기', getMoirion: '출시 안내', backToLetter: '편지로 돌아가기',
-    welcomeLabel: '오롯이 나를 위한 일기', welcomeFirst: '오늘 하루', welcomeSecond: '어땠나요?',
-    welcomeNote: '작은 순간에도 머무를 곳이 필요하니까요.', begin: '한 줄부터 시작해 볼까요.',
-    notebookName: '나의 하루를 위한 작은 공간', write: '쓰기', return: '돌아보기', ask: '물어보기', space: '나의 공간', openGallery: '앱 화면 살펴보기',
-    writeLabel: '오늘의 한 조각을 남겨요', writeTitle: '한 줄이면 충분해요.',
-    writeIntro: '스쳐 간 생각, 길었던 하루, 잊고 싶지 않은 순간. 내 말로 편하게 적어보세요.',
-    exampleEntry: '예시로 펼쳐본 일기', entryDate: '4월 21일 화요일',
-    entryText: '오늘은 조금 돌아서 집에 왔다. 나한테 필요했던 시간이었다.',
-    writeNote: '잘 쓰려고 애쓰지 않아도 괜찮아요.',
-    returnLabel: '문득 돌아보고 싶은 날에는', returnTitle: '다시 꺼내보는 하루.',
-    returnIntro: '날짜를 찾고, 기록을 펼치고, 그날의 내가 남긴 말을 읽어보세요.',
-    april: '4월', rememberLabel: '남겨두었던 작은 순간', memoryQuote: '“오늘은 조금 돌아서 집에 왔다…”',
-    returnNote: '한 문장이 그날을 떠올리게 할 때가 있어요.',
-    askLabel: '그날의 이야기를 조금 더', askTitle: '기록에 말을 걸어요.',
-    askIntro: '기록을 고르고 질문하세요. 내가 쓴 원문도 곁에 두고요.',
-    conversationLabel: '예시 대화 · 실시간 AI 답변이 아닙니다',
-    question: '이날은 평소와 다르게 뭘 했지?',
-    answer: '조금 돌아서 집에 왔어요. “나한테 필요했던 시간이었다”고 적어두었네요.',
-    sourceTitle: '내가 남긴 말 · 4월 21일',
-    localTitle: '나의 말. 나의 공간.',
-    localIntro: '계정이나 AI 모델 없이도 일기를 시작하세요. 기록은 기본적으로 내 기기에 보관하고, AI와 이야기할 때는 내가 정해요.',
-    privacyLink: '개인정보에 대해 더 알아보기 ↗', insideLabel: 'Moirion 안에서',
-    insideTitle: '편하게 머물러요.', insideIntro: '글을 쓰고, 지난 하루를 찾고, 내가 고른 기록과 대화하는 공간.',
-    captureLabel: 'Mac의 Moirion · 실제 앱 화면', moreScreens: '보관함과 대화 화면도 보기',
-    archiveScreen: '내가 남긴 원문으로 돌아가요.', askScreen: '내가 고른 기록과 이야기해요.',
-    downloadLabel: 'Mac과 iPhone에서', downloadTitle: '다음 페이지는, 나의 이야기.',
-    releaseIntro: 'Moirion의 App Store 출시를 준비하고 있어요. 기기별 준비 상황을 확인해 주세요.',
-    inPreparation: '출시 준비 중', macRelease: '나의 일기, 그리고 Mac에 설치한 호환 로컬 모델과의 대화.',
-    iphoneRelease: '나의 일기, 그리고 지원되는 iPhone에서의 Apple 기기 내 AI 대화.',
-    iphoneReleaseLink: 'iPhone 출시 안내', iphoneStage: 'App Store 심사 단계',
-    iphoneReleaseMarkets: 'iPhone은 미국과 한국에서 먼저 출시해요',
-    iphoneReleaseAvailability: 'Moirion은 iPhone에서 무료로 출시할 예정이에요. Moirion이 공개되면 이곳에서 App Store 다운로드 링크를 확인할 수 있어요.',
-    contact: '궁금한 점은', setupTitle: '지원 기기와 AI 준비',
-    macSetup: 'Mac: Apple silicon, macOS 14 이상. AI 없이도 글쓰기·보관함·검색을 사용할 수 있습니다. 대화하려면 Ollama와 호환 로컬 텍스트 모델을 설치하세요. 필요한 메모리와 저장 공간은 모델에 따라 다릅니다.',
-    iphoneSetup: 'iPhone: 일기 기능은 iOS 17 이상. Apple 기기 내 AI는 iOS 26 이상, Apple Intelligence 지원 기기, Apple Intelligence 활성화 및 기기 내 모델 준비가 필요합니다.',
-    finalCompatibility: '현재 빌드 기준입니다. 최종 호환성과 이용 가능 여부는 App Store 출시 정보에서 확인할 수 있습니다.',
-    languageTitle: '지원 언어',
-    languages: '앱 화면은 영어·한국어·프랑스어를 지원합니다. AI 대화는 영어 우선이며 한국어·프랑스어는 알파 단계입니다. 대화 품질은 선택한 모델에 따라서도 달라집니다.',
-    connectionsTitle: 'iPhone과 Mac 연결 · 미리보기',
-    connections: '두 앱이 출시되면 같은 로컬 네트워크에서 두 기기의 잠금을 풀고 앱을 열어 주세요. Mac에 뜨는 QR 코드로 연결할 수 있어요. 보관을 허용하면 iPhone의 새 기록과 이후 저장한 수정본을 Mac에 복사할 수 있어요. 원본은 iPhone에 남아요. 연결한 Mac에 호환되는 로컬 AI 모델이 있으면 요청을 확인한 뒤 질문할 수도 있어요.',
-    accountTitle: '계정이나 AI 모델이 필요한가요?',
-    accountAnswer: '계정 없이 시작할 수 있어요. AI 모델 없이도 글을 쓰고, 보관함을 보고, 기록을 열 수 있습니다. 일기와 대화하고 싶을 때 지원되는 모델을 준비하면 됩니다.',
-    footerNote: '나의 하루를 위한 작은 공간.', privacy: '개인정보', terms: '이용약관', support: '문의',
-    membership: 'Moirion을 만드는 Auxtho는 NVIDIA Inception 프로그램 회원사입니다.',
-    motionOn: 'Writing motion: on', motionOff: 'Writing motion: off',
-  };
-  korean.motionOn = '움직임 효과: 켜짐';
-  korean.motionOff = '움직임 효과: 꺼짐';
-  korean.previewNote = '화면 미리보기입니다. 입력한 글은 닫으면 사라져요. 저장과 AI는 여기서 작동하지 않아요.';
-  korean.actualScreens = '실제 앱 화면 보기';
-
-  const french = {
-  "lastPage": "Une dernière page",
-  "turnPage": "Tourner la page",
-  "creditsLabel": "Au creux des dernières pages",
-  "creditsTitle": "Quelques mots encore.",
-  "backToRelease": "Mac et iPhone",
-  "backToStart": "Revenir au commencement",
-  "letterGreeting": "À vous qui passez ici,",
-  "letterOpening": "Il est des jours qui font une histoire. D’autres tiennent en une phrase. Ici, chacun trouve sa place.",
-  "letterWrite": "Posez quelques mots. Une pensée, un instant, un peu de votre journée.",
-  "letterReturn": "Revenez au fil des dates. Retrouvez les mots que vous aviez laissés là.",
-  "letterAsk": "Ouvrez une page, puis une conversation avec l’IA. Vos propres mots restent à portée de regard.",
-  "letterClose": "Par défaut, votre journal demeure sur votre appareil. Vos mots. Votre espace.",
-  "skip": "Aller au journal",
-  "backToLetter": "Revenir à la lettre",
-  "welcomeFirst": "Et votre journée,",
-  "welcomeSecond": "comment était-elle ?",
-  "openGallery": "Entrer dans l’application",
-  "insideLabel": "Dans Moirion",
-  "insideTitle": "Un endroit où se poser.",
-  "insideIntro": "Écrire, retrouver un jour passé, converser avec les pages que vous choisissez.",
-  "captureLabel": "Moirion sur Mac · capture réelle",
-  "moreScreens": "Voir aussi les archives et les conversations",
-  "archiveScreen": "Retrouver les mots que vous avez écrits.",
-  "askScreen": "Converser avec les pages de votre choix.",
-  "downloadLabel": "Sur Mac et iPhone",
-  "downloadTitle": "La prochaine page vous attend.",
-  "releaseIntro": "Nous préparons la sortie de Moirion sur l’App Store. Voici où en est chaque édition.",
-  "inPreparation": "Sortie en préparation",
-  "macRelease": "Votre journal, et des conversations avec un modèle local compatible installé sur votre Mac.",
-  "iphoneRelease": "Votre journal, et l’IA embarquée d’Apple sur les iPhone compatibles.",
-  "iphoneReleaseLink": "Sortie sur iPhone",
-  "iphoneStage": "En cours d’examen par l’App Store",
-  "iphoneReleaseMarkets": "Moirion sortira d’abord sur iPhone aux États-Unis et en Corée du Sud",
-  "iphoneReleaseAvailability": "Nous prévoyons de lancer Moirion gratuitement sur iPhone. Le lien de téléchargement sur l’App Store apparaîtra ici dès que Moirion sera disponible.",
-  "contact": "Écrivez-nous :",
-  "setupTitle": "Appareils et préparation de l’IA",
-  "macSetup": "Mac : Apple silicon, macOS 14 ou ultérieur. L’écriture, les archives et la recherche fonctionnent sans IA. Pour converser, installez Ollama et un modèle de langage local compatible. La mémoire et l’espace disque nécessaires dépendent du modèle.",
-  "iphoneSetup": "iPhone : iOS 17 ou ultérieur pour le journal. L’IA embarquée d’Apple nécessite iOS 26 ou ultérieur, un appareil compatible avec Apple Intelligence, son activation et un modèle prêt sur l’appareil.",
-  "finalCompatibility": "Ces indications correspondent à la version actuelle. La compatibilité et la disponibilité définitives seront précisées sur l’App Store.",
-  "languageTitle": "Langues",
-  "languages": "L’interface de l’application est disponible en anglais, coréen et français. L’anglais est la langue prioritaire des conversations avec l’IA ; le coréen et le français sont en phase alpha. Leur qualité dépend aussi du modèle choisi.",
-  "connectionsTitle": "iPhone et Mac · Aperçu",
-  "connections": "Une fois les deux apps disponibles, ouvrez-les et déverrouillez vos appareils sur le même réseau local. Scannez le QR code affiché sur votre Mac pour les associer. Après votre autorisation, vous pouvez copier sur le Mac les nouvelles notes de l’iPhone et leurs révisions enregistrées. Les originaux restent sur l’iPhone. Si le Mac dispose d’un modèle d’IA local compatible, il peut aussi répondre à une question après votre confirmation.",
-  "accountTitle": "Faut-il un compte ou un modèle d’IA ?",
-  "accountAnswer": "Vous pouvez commencer sans compte. Écrire, parcourir les archives et ouvrir vos notes ne nécessitent aucun modèle d’IA. Un modèle compatible sera nécessaire si vous souhaitez converser avec votre journal.",
-  "footerNote": "Un peu de place pour vos jours.",
-  "privacy": "Confidentialité",
-  "terms": "Conditions d’utilisation",
-  "support": "Contact",
-  "membership": "Auxtho, la société qui crée Moirion, est membre du programme NVIDIA Inception.",
-  "motionOn": "Mouvements : activés",
-  "motionOff": "Mouvements : désactivés",
-  "previewNote": "Un aperçu à explorer. Vos mots s’effacent à sa fermeture. Ni sauvegarde ni IA ne sont actives ici.",
-  "actualScreens": "Captures réelles de l’application"
-};
-  const dictionaries = { en: english, ko: korean, fr: french };
+  const translations = /* locale-data */ {
+  "ko": {
+    "lastPage": "마지막 페이지",
+    "turnPage": "다음 장으로",
+    "creditsLabel": "공책의 마지막 장에서",
+    "creditsTitle": "마지막으로 전하고 싶은 이야기.",
+    "backToRelease": "Mac과 iPhone",
+    "backToStart": "처음으로 돌아가기",
+    "letterGreeting": "이 편지를 읽는 당신에게,",
+    "letterOpening": "어떤 하루는 이야기가 되고, 어떤 하루는 한 문장이 되죠. 모두 여기에 남겨도 좋아요.",
+    "letterWrite": "조금만 적어 보세요. 스친 생각, 작은 순간, 내 말로 남기는 하루.",
+    "letterReturn": "생각날 때 돌아오세요. 날짜를 고르고, 그날의 내가 남긴 말을 읽어 보세요.",
+    "letterAsk": "기록에 말을 걸어요. 한 편을 골라 AI와 이야기하고, 원문도 함께 살펴보세요.",
+    "letterClose": "일기는 기본적으로 내 기기에 보관해요. 나의 말, 나의 공간이니까요.",
+    "skip": "일기 내용으로 바로 가기",
+    "backToLetter": "편지로 돌아가기",
+    "welcomeFirst": "오늘 하루",
+    "welcomeSecond": "어땠나요?",
+    "openGallery": "앱 화면 살펴보기",
+    "insideLabel": "Moirion 안에서",
+    "insideTitle": "편하게 머물러요.",
+    "insideIntro": "일기를 쓰고, 지난 하루를 돌아보고, 내가 고른 글에 대해 AI와 이야기해요.",
+    "captureLabel": "Mac의 Moirion · 실제 앱 화면",
+    "moreScreens": "보관함과 대화 화면도 보기",
+    "archiveScreen": "내가 남긴 원문으로 돌아가요.",
+    "askScreen": "내가 고른 글에 대해 AI와 이야기해요.",
+    "downloadLabel": "Mac과 iPhone에서",
+    "downloadTitle": "다음 페이지는, 나의 이야기.",
+    "releaseIntro": "Mac과 iPhone의 출시 소식을 전해 드려요.",
+    "inPreparation": "출시 준비 중 · 2027 Q1",
+    "macRelease": "Mac에 설치한 로컬 AI와 함께 일기를 돌아볼 수 있어요.",
+    "iphoneRelease": "지원되는 iPhone에서 Apple의 온디바이스 AI와 대화할 수 있어요.",
+    "iphoneReleaseLink": "iPhone 출시 안내",
+    "iphoneApproval": "(심사 통과)",
+    "iphoneReleaseMarkets": "iPhone 버전은 한국과 미국에서 먼저 출시해요",
+    "iphoneReleaseAvailability": "iPhone 버전은 무료로 선보일 예정이에요. 출시되면 여기에 App Store 다운로드 링크를 올릴게요.",
+    "contact": "궁금한 점은",
+    "setupTitle": "지원 기기와 AI 설정",
+    "macSetup": "Apple Silicon이 탑재된 Mac과 macOS 14 이상이 필요해요. AI 없이도 일기를 쓰고 보관함에서 지난 기록을 찾을 수 있어요. AI와 대화하려면 Ollama와 호환되는 로컬 언어 모델을 함께 설치해 주세요. 필요한 메모리와 저장 공간은 모델에 따라 달라요.",
+    "iphoneSetup": "iOS 17 이상에서 일기를 쓸 수 있어요. AI와 대화하려면 Apple Intelligence를 지원하는 iPhone과 iOS 26 이상이 필요해요. Apple Intelligence를 켜고 기기에서 모델을 사용할 준비가 될 때까지 기다려 주세요.",
+    "finalCompatibility": "현재 버전 기준이에요. 출시 후에는 App Store에서 지원 기기와 이용 가능 지역을 확인해 주세요.",
+    "languageTitle": "지원 언어",
+    "languages": "앱은 한국어, 영어, 프랑스어로 사용할 수 있어요. AI 대화는 영어를 중심으로 지원하며, 한국어와 프랑스어는 알파 단계예요. 선택한 모델에 따라 대화 품질이 달라질 수 있어요.",
+    "connectionsTitle": "iPhone과 Mac 연결 · 미리보기",
+    "connections": "두 앱이 출시되면 iPhone과 Mac을 같은 네트워크에 연결하고 잠금을 푼 뒤 각 기기에서 앱을 열어 주세요. iPhone으로 Mac에 표시된 QR 코드를 스캔하면 두 기기를 연결할 수 있어요. 복사를 허용하면 iPhone의 새 일기와 저장한 수정본을 Mac으로 옮길 수 있어요. 원본은 iPhone에 남아요. Mac에 호환되는 로컬 모델이 있으면 요청을 확인한 뒤 Mac에서 답변을 받을 수도 있어요.",
+    "accountTitle": "계정이나 AI 모델이 필요한가요?",
+    "accountAnswer": "계정 없이 시작할 수 있어요. AI 없이도 일기를 쓰고 보관함에서 지난 글을 읽을 수 있어요. 일기에 대해 AI와 이야기하고 싶을 때만 지원되는 모델을 준비해 주세요.",
+    "footerNote": "나의 하루를 위한 작은 공간.",
+    "privacy": "개인정보",
+    "terms": "이용약관",
+    "support": "문의",
+    "membership": "Moirion을 만드는 Auxtho는 NVIDIA Inception 프로그램 회원사예요.",
+    "motionOn": "움직임 효과: 켜짐",
+    "motionOff": "움직임 효과: 꺼짐",
+    "previewNote": "직접 써 볼 수 있는 미리보기예요. 창을 닫으면 입력한 글이 사라져요. 저장과 AI 대화는 지원하지 않아요.",
+    "actualScreens": "실제 앱 화면 보기",
+    "description": "내 기기에 일기를 쓰고,\n그날의 기록을 AI와 함께 돌아봐요.",
+    "lookInside": "앱 화면 보기",
+    "readLetter": "편지 읽기 ↓",
+    "notesLink": "개발노트 ↗"
+  },
+  "fr": {
+    "lastPage": "Une dernière page",
+    "turnPage": "Tourner la page",
+    "creditsLabel": "Au creux des dernières pages",
+    "creditsTitle": "Quelques mots encore.",
+    "backToRelease": "Mac et iPhone",
+    "backToStart": "Revenir au commencement",
+    "letterGreeting": "À vous qui passez ici,",
+    "letterOpening": "Il est des jours qui font une histoire. D’autres tiennent en une phrase. Ici, chacun trouve sa place.",
+    "letterWrite": "Posez quelques mots. Une pensée, un instant, un peu de votre journée.",
+    "letterReturn": "Revenez quand vous le souhaitez. Choisissez une date et relisez ce que vous aviez écrit.",
+    "letterAsk": "Choisissez une page et parlez-en avec l’IA. Votre texte reste sous vos yeux.",
+    "letterClose": "Par défaut, votre journal demeure sur votre appareil. Vos mots. Votre espace.",
+    "skip": "Aller au journal",
+    "backToLetter": "Revenir à la lettre",
+    "welcomeFirst": "Et votre journée,",
+    "welcomeSecond": "comment était-elle ?",
+    "openGallery": "Découvrir l’application",
+    "insideLabel": "Dans Moirion",
+    "insideTitle": "Un endroit où se poser.",
+    "insideIntro": "Écrivez, retrouvez une journée passée et parlez avec l’IA des textes que vous choisissez.",
+    "captureLabel": "Moirion sur Mac · capture réelle",
+    "moreScreens": "Voir aussi les archives et les conversations",
+    "archiveScreen": "Retrouver les mots que vous avez écrits.",
+    "askScreen": "Échangez avec l’IA à propos de vos écrits.",
+    "downloadLabel": "Sur Mac et iPhone",
+    "downloadTitle": "La prochaine page vous attend.",
+    "releaseIntro": "Suivez ici la sortie de Moirion sur Mac et iPhone.",
+    "inPreparation": "Sortie en préparation · T1 2027",
+    "macRelease": "Relisez votre journal avec l’aide d’un modèle d’IA compatible installé sur votre Mac.",
+    "iphoneRelease": "Sur les iPhone compatibles, discutez de vos notes avec l’IA d’Apple intégrée à l’appareil.",
+    "iphoneReleaseLink": "Sortie sur iPhone",
+    "iphoneApproval": "(Approuvée par Apple)",
+    "iphoneReleaseMarkets": "La version iPhone sortira d’abord aux États-Unis et en Corée du Sud",
+    "iphoneReleaseAvailability": "Nous prévoyons de lancer Moirion gratuitement sur iPhone. Le lien de téléchargement sur l’App Store apparaîtra ici dès que Moirion sera disponible.",
+    "contact": "Écrivez-nous :",
+    "setupTitle": "Appareils compatibles et configuration de l’IA",
+    "macSetup": "Mac : Apple silicon, macOS 14 ou ultérieur. L’écriture, les archives et la recherche fonctionnent sans IA. Pour converser, installez Ollama et un modèle de langage local compatible. La mémoire et l’espace disque nécessaires dépendent du modèle.",
+    "iphoneSetup": "iPhone : iOS 17 ou ultérieur pour le journal. L’IA embarquée d’Apple nécessite iOS 26 ou ultérieur, un appareil compatible avec Apple Intelligence, son activation et un modèle prêt sur l’appareil.",
+    "finalCompatibility": "Ces indications correspondent à la version actuelle. La compatibilité et la disponibilité définitives seront précisées sur l’App Store.",
+    "languageTitle": "Langues",
+    "languages": "L’application est disponible en français, en anglais et en coréen. Les conversations avec l’IA sont principalement prises en charge en anglais. En français et en coréen, cette fonction est encore en version alpha. La qualité des échanges dépend aussi du modèle choisi.",
+    "connectionsTitle": "iPhone et Mac · Aperçu",
+    "connections": "Une fois les deux versions disponibles, connectez vos appareils au même réseau local, déverrouillez-les et ouvrez Moirion sur chacun. Avec votre iPhone, scannez le code QR affiché sur le Mac. Vous pourrez alors autoriser la copie de vos nouvelles notes et de leurs versions successives sur le Mac. Les originaux resteront sur votre iPhone. Si un modèle local compatible est installé sur le Mac, celui-ci pourra aussi répondre à vos questions après confirmation de votre part.",
+    "accountTitle": "Faut-il un compte ou un modèle d’IA ?",
+    "accountAnswer": "Vous pouvez commencer sans compte. Écrire, parcourir les archives et ouvrir vos notes ne nécessitent aucun modèle d’IA. Un modèle compatible sera nécessaire si vous souhaitez converser avec votre journal.",
+    "footerNote": "Un petit espace pour votre quotidien.",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d’utilisation",
+    "support": "Contact",
+    "membership": "Auxtho, la société qui développe Moirion, fait partie du programme NVIDIA Inception.",
+    "motionOn": "Mouvements : activés",
+    "motionOff": "Mouvements : désactivés",
+    "previewNote": "Essayez d’écrire quelques mots. Ils disparaîtront à la fermeture de l’aperçu. L’enregistrement et les conversations avec l’IA sont désactivés ici.",
+    "actualScreens": "Captures réelles de l’application",
+    "description": "Un journal sur votre appareil. Relisez une page et parlez-en avec l’IA.",
+    "lookInside": "Découvrir l’appli",
+    "readLetter": "Lire la lettre ↓",
+    "notesLink": "Notes techniques en anglais ↗"
+  }
+} /* end-locale-data */;
+  const dictionaries = { en: english, ...translations };
   const resolveLocale = value => Object.hasOwn(dictionaries, value) ? value : "en";
+
+  const preference = 'moirion.site.language';
+  const picker = document.querySelector('.welcome-language select');
+  function supportedLanguage(value) {
+    const key = value?.trim().toLowerCase().split(/[-_]/)[0];
+    return Object.hasOwn(dictionaries, key) ? key : null;
+  }
+  function initialLanguage() {
+    // A link can request a language for this visit without changing a saved choice.
+    const linked = supportedLanguage(new URLSearchParams(location.search).get('lang'));
+    if (linked) return linked;
+    if (document.documentElement.dataset.edition) return document.documentElement.dataset.edition;
+    try {
+      const remembered = supportedLanguage(localStorage.getItem(preference));
+      if (remembered) return remembered;
+    } catch { /* Storage is optional in private browsing. */ }
+    for (const tag of navigator.languages || []) {
+      const choice = supportedLanguage(tag);
+      if (choice) return choice;
+    }
+    return supportedLanguage(navigator.language);
+  }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const forcedColors = window.matchMedia('(forced-colors: active)');
@@ -337,7 +363,7 @@
     const target = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
     if (!animate || !motionAllowed()) { instantScroll(target); done(); return; }
     const from = window.scrollY;
-    const duration = Math.min(1600, Math.max(850, Math.abs(target - from) / window.innerHeight * 1050));
+    const duration = Math.min(1150, Math.max(750, Math.abs(target - from) / window.innerHeight * 1050));
     const began = performance.now();
     const step = now => {
       const t = clamp((now - began) / duration);
@@ -388,13 +414,13 @@
       measure.remove();
     } else viewportHeight = window.innerHeight;
     const stageHeight = Math.max(0, viewportHeight - 32);
-    introTravel = Math.max(1, viewportHeight * 1.65);
-    blankHold = Math.max(1, viewportHeight * 0.35);
-    turnTravel = Math.max(1, viewportHeight * 1.4);
-    coverTurnStart = introTravel + viewportHeight * 0.65;
+    introTravel = Math.max(1, viewportHeight * 1.15);
+    blankHold = Math.max(1, viewportHeight * 0.2);
+    turnTravel = Math.max(1, viewportHeight * 1.05);
+    coverTurnStart = introTravel + viewportHeight * 0.4;
     letterStart = coverTurnStart + turnTravel;
     writingStart = letterStart + blankHold;
-    writingTravel = Math.max(1, viewportHeight * 8);
+    writingTravel = Math.max(1, viewportHeight * 5.8);
     releaseStart = writingStart + writingTravel + turnTravel;
     releaseRead = Math.max(1, viewportHeight);
     creditsStart = releaseStart + releaseRead + turnTravel;
@@ -484,7 +510,24 @@
     const dictionary = dictionaries[locale];
     copyNodes.forEach(node => { node.textContent = dictionary[node.dataset.copy] || english[node.dataset.copy]; });
     document.documentElement.lang = locale;
-    document.title = locale === 'fr' ? 'Moirion — Un peu de place pour vos jours' : locale === 'ko' ? 'Moirion — 나의 하루를 위한 작은 공간' : 'Moirion — A little space for your day';
+    const siteLanguage=locale==='ko'?'ko':'en';
+    document.querySelector('[data-notes]').href='https://auxtho.com/evidence-notes.html?lang='+siteLanguage+'&product=Moirion#notes-'+siteLanguage;
+    document.querySelector('[data-home]').href='https://auxtho.com/?lang='+siteLanguage;
+    const edition = document.querySelector('link[hreflang="' + locale + '"]');
+    if (edition) {
+      document.title = edition.title;
+      document.querySelector('link[rel="canonical"]').href = edition.href;
+      document.querySelector('meta[property="og:url"]').content = edition.href;
+      document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(tag => tag.content = edition.title);
+      document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(tag => tag.content = edition.dataset.summary);
+      const json = document.querySelector('script[type="application/ld+json"]');
+      if (json) {
+        const app = JSON.parse(json.textContent);
+        app.mainEntityOfPage = edition.href;
+        app.description = edition.dataset.summary;
+        json.textContent = JSON.stringify(app);
+      }
+    }
     document.querySelectorAll('[data-language]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.language === locale));
     });
@@ -505,10 +548,15 @@
         : ['Actual Moirion writing screen on Mac', 'Actual Moirion archive on Mac', 'Actual Moirion conversation on Mac'];
       img.alt = names[index];
     });
+    picker.value = locale;
+    picker.setAttribute('aria-label', locale === 'ko' ? '홈페이지 언어' : locale === 'fr' ? 'Langue du site' : 'Website language');
+    document.querySelector('[data-current-language]').textContent = locale === 'ko' ? '한국어' : locale.toUpperCase();
     if (updateUrl) {
+      // Only a manual choice updates the browser preference.
+      try { localStorage.setItem(preference, locale); } catch { /* Keep the explicit URL. */ }
       const url = new URL(window.location.href);
-      if (locale !== 'en') url.searchParams.set('lang', locale);
-      else url.searchParams.delete('lang');
+      url.pathname = locale === 'en' ? '/' : '/' + locale;
+      url.searchParams.set('lang', locale);
       window.history.replaceState(null, '', url);
     }
     buildInk();
@@ -537,7 +585,7 @@
     if (stationary && story.contains(target)) {
       let destination;
       if (creditsPage.contains(target)) {
-        const offset = target === creditsPage ? 0 : Math.max(0, target.getBoundingClientRect().top - creditsPage.getBoundingClientRect().top - 24);
+        const offset = target === creditsPage || target.id === 'inside' ? 0 : Math.max(0, target.getBoundingClientRect().top - creditsPage.getBoundingClientRect().top - 24);
         destination = creditsStart + offset;
       } else if (releasePage.contains(target)) {
         destination = releaseStart;
@@ -546,7 +594,10 @@
       } else {
         const targetRuns = letterRuns.filter(run => target.contains(run.node) || run.node.contains(target));
         const last = target === scenes[0] ? null : targetRuns.at(-1);
-        destination = last ? writingStart + (last.start + last.length) / letterLength * writingTravel : letterStart;
+        // A visitor following a letter link can read it without another scroll.
+        // Manual scrolling still travels through the blank sheet and the pen strokes.
+        destination = target === scenes[0] ? writingStart + writingTravel
+          : last ? writingStart + (last.start + last.length) / letterLength * writingTravel : letterStart;
         const desiredCharacters = last ? last.start + last.length : 0;
         letterRuns.forEach(run => {
           if (run.start < desiredCharacters) paintRun(run, (desiredCharacters - run.start) / run.length);
@@ -555,8 +606,8 @@
       const top = window.scrollY + story.getBoundingClientRect().top - 16 + destination;
       scrollToScene(top, animate, () => {
         if (target === scenes[0]) {
-          letterRuns.forEach(run => { completed.delete(run.node); run.painted = false; });
-          inkPosition = 0; inkTime = 0;
+          inkPosition = letterLength;
+          letterRuns.forEach(run => paintRun(run, 1));
         }
         paintInk();
         if (focus) focusPageHeading(target);
@@ -576,8 +627,18 @@
   }
 
   function syncLocation() {
-    if (!started) return;
-    const next = resolveLocale(new URLSearchParams(window.location.search).get('lang'));
+    if (!started) {
+      const target = hashTarget();
+      if (starting || !target || !(releasePage.contains(target) || creditsPage.contains(target))) return;
+      languageGate.hidden = true;
+      main.hidden = false;
+      main.removeAttribute('inert');
+      document.querySelector('.skip-link').hidden = false;
+      document.body.classList.add('film-ready');
+      started = true;
+      setLanguage(initialLanguage() || 'en', false, false);
+    }
+    const next = supportedLanguage(new URLSearchParams(location.search).get('lang')) || supportedLanguage(location.pathname.slice(1)) || locale;
     if (next !== locale) setLanguage(next, false, false);
     revealTarget(hashTarget());
   }
@@ -585,6 +646,8 @@
   document.querySelectorAll('[data-language]').forEach(button => {
     button.addEventListener('click', () => setLanguage(button.dataset.language, true));
   });
+  picker.addEventListener('change', () => setLanguage(picker.value, true));
+  picker.closest('label').hidden = false;
   const languageSwitch = document.querySelector('.language-switch');
   if (languageSwitch) languageSwitch.hidden = false;
   document.addEventListener('click', event => {
@@ -599,7 +662,7 @@
     const url = new URL(window.location.href);
     url.hash = target.id;
     if (url.href !== window.location.href) window.history.pushState(null, '', url);
-    revealTarget(target, event.detail === 0, false, true, true);
+    revealTarget(target, event.detail === 0, false, true, target.id !== 'inside');
   });
   window.addEventListener('scroll', () => queuePaint(), { passive: true });
   window.addEventListener('wheel', cancelNavigation, { passive: true });
@@ -679,11 +742,11 @@
   document.querySelectorAll('[data-start-language]').forEach(button => {
     button.addEventListener('click', () => startFilm(button.dataset.startLanguage));
   });
-  // The film entrance asks for a language. Direct support/release references
-  // remain usable without forcing visitors through the introduction again.
+  // Keep direct release and support links accessible even without a language match.
   const directTarget = hashTarget();
   const directReference = directTarget && (releasePage.contains(directTarget) || creditsPage.contains(directTarget));
-  if (languageGate && !directReference) {
+  const chosenLanguage = initialLanguage();
+  if (languageGate && !directReference && !chosenLanguage) {
     languageGate.hidden = false;
     document.querySelector('.skip-link').hidden = true;
     main.hidden = true;
@@ -692,7 +755,7 @@
   } else {
     document.body.classList.add('film-ready');
     started = true;
-    setLanguage(new URLSearchParams(window.location.search).get('lang'), false, false);
+    setLanguage(chosenLanguage || 'en', false, false);
     revealTarget(directTarget);
   }
   document.fonts?.ready.then(() => queuePaint(true));

@@ -1,3 +1,4 @@
+import {renderEditions} from './localized-pages.mjs';
 import { cp, mkdir, rm, readFile, writeFile } from "node:fs/promises";
 import { minify } from "terser";
 import { dirname, join, resolve, relative } from "node:path";
@@ -51,6 +52,8 @@ for (const relativePath of publicPaths) {
     recursive: true,
   });
 }
+
+await renderEditions(output);
 
 // Publish only compressed executable code; retain readable sources locally.
 for (const relativePath of publicPaths.filter((path) => path.endsWith(".js"))) {

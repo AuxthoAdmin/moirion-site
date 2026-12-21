@@ -5,52 +5,78 @@
   X-Content-Type-Options: nosniff
   X-Moirion-Security-Revision: 2026-12-06
 
+/robots.txt
+  Cache-Control: public, max-age=300, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=300, must-revalidate
+
 /
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
+
+/ko
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-12-21-notebook
+
+/fr
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-12-21-notebook
+
+/ko.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-12-21-notebook
+
+/fr.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Cache-Control: no-store, max-age=0, no-transform
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /index.html
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /privacy.html
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /privacy
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /terms
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /terms.html
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /404.html
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /app-preview.html
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 /app-preview
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store, max-age=0, no-transform
-  X-Moirion-Site-Release: 2026-11-23-moirion-brand
+  X-Moirion-Site-Release: 2026-12-21-notebook
 
 https://moirion.pages.dev/*
   X-Robots-Tag: noindex
