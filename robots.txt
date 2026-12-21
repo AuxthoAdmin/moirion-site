@@ -1,3 +1,6 @@
+# Public pages are available to search engines and AI answer services.
 User-agent: *
 Allow: /
+Content-Signal: search=yes,ai-input=yes
+
 Sitemap: https://moirion.com/sitemap.xml

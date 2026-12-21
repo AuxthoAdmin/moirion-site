@@ -68,7 +68,7 @@
     'ㅏ':['M8 1L8 20','M8 10L18 10'], 'ㅑ':['M8 1L8 20','M8 6L18 6','M8 14L18 14'],
     'ㅓ':['M2 10L13 10','M13 1L13 20'], 'ㅕ':['M2 6L13 6','M2 14L13 14','M13 1L13 20'],
     'ㅗ':['M10 2L10 13','M1 14L20 14'], 'ㅛ':['M6 2L6 13','M14 2L14 13','M1 14L20 14'],
-    'ㅜ':['M1 6L20 6','M10 7L10 19'], 'ㅠ':['M1 6L20 6','M6 7L6 19','M14 7L14 19'],
+    'ㅜ':['M1 6L20 6','M10.5 6L10.5 19'], 'ㅠ':['M1 6L20 6','M6 7L6 19','M14 7L14 19'],
     'ㅡ':['M1 10L20 10'], 'ㅣ':['M10 1L10 20'],
   };
   const doubles = { 'ㄲ':'ㄱㄱ', 'ㄸ':'ㄷㄷ', 'ㅃ':'ㅂㅂ', 'ㅆ':'ㅅㅅ', 'ㅉ':'ㅈㅈ', 'ㄳ':'ㄱㅅ', 'ㄵ':'ㄴㅈ', 'ㄶ':'ㄴㅎ', 'ㄺ':'ㄹㄱ', 'ㄻ':'ㄹㅁ', 'ㄼ':'ㄹㅂ', 'ㄽ':'ㄹㅅ', 'ㄾ':'ㄹㅌ', 'ㄿ':'ㄹㅍ', 'ㅀ':'ㄹㅎ', 'ㅄ':'ㅂㅅ' };
@@ -113,7 +113,10 @@
         component(group, compounds[vowel][1], 20, 0, 10, bottom);
       } else if ('ㅗㅛㅜㅠㅡ'.includes(vowel)) {
         component(group, initial, 3, 0, 24, bottom * .58);
-        component(group, vowel, 1, bottom * .60, 28, bottom * .38);
+        // Without a final consonant, let the downstroke of ㅜ reach the baseline.
+        // Keep the horizontal stroke at the same height and leave room for 받침 elsewhere.
+        if (vowel === 'ㅜ' && !final) component(group, vowel, 1, 14.6, 28, 15.6);
+        else component(group, vowel, 1, bottom * .60, 28, bottom * .38);
       } else {
         component(group, initial, 1, 1, 16, bottom - 1);
         component(group, vowel, 19, 0, 11, bottom);
